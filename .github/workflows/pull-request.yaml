@@ -82,7 +82,8 @@ jobs:
     # Skip for Dependabot PRs — secrets are withheld by GitHub for Dependabot-triggered
     # workflows, so SONAR_HOST_URL resolves empty and the scan fails. A dependency bump
     # only touches package.json/package-lock.json, so there is no source to analyse.
-    if: ${{ vars.SONAR_ENABLED == 'true' && github.event.pull_request.user.login != 'dependabot[bot]' }}
+    # Skip for fork PRs too: GitHub withholds secrets from them for the same reason.
+    if: ${{ vars.SONAR_ENABLED == 'true' && github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: sonarqube-runners
     steps:
       - uses: actions/checkout@v4
@@ -103,7 +104,10 @@ jobs:
     # and Dependabot opens many PRs at once, so their deploys collide (Pages
     # allows one deployment at a time) and fail the run for reasons unrelated
     # to the dependency change. The safe-automerge queue still builds each one.
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    # Also skip for fork PRs: their token is read-only (no id-token: write), so
+    # the Pages deploy always fails. The e2e, a11y and web-vitals jobs below
+    # still run when this is skipped.
+    if: github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     # One preview deployment per PR. A new push cancels the older deploy instead
     # of failing with "in progress deployment" (GitHub Pages allows only one).
     concurrency:
@@ -230,8 +234,8 @@ jobs:
           CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
   run-bulk-publisher-e2e:
     runs-on: ubuntu-latest
-    # Skip for Dependabot PRs — secrets are withheld by GitHub for Dependabot-triggered workflows
-    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    # Skip for Dependabot and fork PRs: GitHub withholds secrets (IMS_CLIENT_SECRET) from both
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - name: Checkout
         uses: actions/checkout@v3
