@@ -1,0 +1,51 @@
+name: Fork Review Score
+on:
+  workflow_run:
+    workflows: [Review Score Gate]
+    types: [completed]
+
+# Recompute from GitHub metadata. Never check out fork code or consume its artifacts.
+permissions:
+  pull-requests: read
+  statuses: write
+
+jobs:
+  resolve:
+    if: >-
+      github.event.workflow_run.head_repository.full_name != github.repository &&
+      (github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'pull_request_review')
+    runs-on: ubuntu-latest
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      author: ${{ steps.pr.outputs.author }}
+      sha: ${{ steps.pr.outputs.sha }}
+    steps:
+      - id: pr
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # workflow_run.pull_requests can be empty for forks.
+          gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" --paginate \
+            -f state=open -f "head=${HEAD_REPO%%/*}:$HEAD_BRANCH" |
+            jq -rs --arg repo "$HEAD_REPO" --arg sha "$HEAD_SHA" '
+              add | map(select(.head.repo.full_name == $repo and .head.sha == $sha)) |
+              if length == 0 then empty
+              elif length == 1 then .[0] | "number=\(.number)\nauthor=\(.user.login)\nsha=\(.head.sha)"
+              else error("Multiple open PRs match this fork head") end
+            ' >> "$GITHUB_OUTPUT"
+
+  publish:
+    concurrency:
+      group: fork-review-score-${{ needs.resolve.outputs.number }}
+      cancel-in-progress: false
+    needs: resolve
+    if: needs.resolve.outputs.number != ''
+    uses: ./.github/workflows/review-score.yml
+    with:
+      pr_number: ${{ needs.resolve.outputs.number }}
+      pr_author: ${{ needs.resolve.outputs.author }}
+      head_sha: ${{ needs.resolve.outputs.sha }}

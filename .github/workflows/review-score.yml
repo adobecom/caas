@@ -1,5 +1,16 @@
 name: Review Score Gate
 "on":
+  workflow_call:
+    inputs:
+      pr_number:
+        type: string
+        required: true
+      pr_author:
+        type: string
+        required: true
+      head_sha:
+        type: string
+        required: true
   pull_request:
     types: [opened, reopened, synchronize]
   pull_request_review:
@@ -9,15 +20,17 @@ permissions:
   statuses: write
 jobs:
   gate:
+    # The base-repository workflow posts the score for fork events.
+    if: github.event_name == 'workflow_run' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Compute + post review-score status
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+          PR_AUTHOR: ${{ inputs.pr_author || github.event.pull_request.user.login }}
+          HEAD_SHA: ${{ inputs.head_sha || github.event.pull_request.head.sha }}
         run: |
           cat > "$RUNNER_TEMP/review-score.js" <<'SCRIPT'
           const { execSync, spawnSync } = require('child_process');
