@@ -1,0 +1,49 @@
+name: Review Score Gate (fork reviews)
+# A review on a fork PR runs Review Score Gate with a read-only token, so it
+# cannot post the status. This workflow runs after it, in the base repo with
+# write access, and posts the status for that fork PR instead. It never checks
+# out or runs code from the PR.
+"on":
+  workflow_run:
+    workflows: [Review Score Gate]
+    types: [completed]
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  gate:
+    if: >-
+      github.event.workflow_run.event == 'pull_request_review' &&
+      github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      # workflow_run lists no pull requests for forks, so find the open PR
+      # whose head is this fork branch at this commit. Branch and owner come
+      # from the fork, so they are passed as env values, never inlined.
+      - name: Find the fork PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq ".[] | select(.head.sha == \"$HEAD_SHA\") | [.number, .user.login] | @tsv")
+          if [ -z "$pr" ]; then echo "No open PR at $HEAD_SHA; nothing to do."; exit 0; fi
+          {
+            echo "PR_NUMBER=$(cut -f1 <<<"$pr")"
+            echo "PR_AUTHOR=$(cut -f2 <<<"$pr")"
+            echo "HEAD_SHA=$HEAD_SHA"
+          } >> "$GITHUB_ENV"
+      - name: Compute + post review-score status
+        if: env.PR_NUMBER != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node .github/scripts/review-score.cjs
