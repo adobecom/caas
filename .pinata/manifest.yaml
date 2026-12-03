@@ -15,3 +15,6 @@ mental_models:
     use:
         - caas-consonant
         - caas-quality
+
+context:
+    designs: figma
