@@ -121,7 +121,8 @@ const Info = forwardRef((props, ref) => {
      */
     const shouldRenderMobileInfo = NOT_DESKTOP_SCREEN_SIZE && filtersQty > 0 && enabled;
 
-    const shouldRenderInnerWrapper = title || showTotalResults;
+    const shouldRenderTotalResults = showTotalResults && new URLSearchParams(globalThis.location.search).get('c') !== 'c2';
+    const shouldRenderInnerWrapper = title || shouldRenderTotalResults;
 
     /**
      * Class name for the left filters info:
@@ -172,7 +173,7 @@ const Info = forwardRef((props, ref) => {
                     {title}
                 </HeadingLevel>
                 }
-                {showTotalResults &&
+                {shouldRenderTotalResults &&
                 <div
                     data-testid="consonant-FiltersInfo-results"
                     className="consonant-FiltersInfo-results"

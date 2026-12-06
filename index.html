@@ -59,6 +59,7 @@
     <script type="text/javascript" src="./dist/main.min.js"></script>
 
     <script type="text/javascript">
+        const useC2Filters = window.innerWidth >= 1200 && new URLSearchParams(location.search).get('c') === 'c2';
         var config = {
             collection: {
                 mode: "lightest", // Can be empty, "light", "dark", "darkest";
@@ -306,9 +307,9 @@
                 },
                 i18n: {
                     leftPanel: {
-                        header: 'My Favorites',
+                        header: useC2Filters ? 'Filters' : 'My Favorites',
                         // searchBoxTitle: 'Search',
-                        clearAllFiltersText: 'Clear All',
+                        clearAllFiltersText: useC2Filters ? 'Clear' : 'Clear All',
                         mobile: {
                             filtersBtnLabel: 'Filters:',
                             panel: {
@@ -404,7 +405,7 @@
                     noResultsDescription: 'We could not find any results. {break} Try checking your spelling or broadening your search.',
                     leftFilterPanel: {
                         searchTitle: 'Search',
-                        searchPlaceholderText: 'Search here...',
+                        searchPlaceholderText: useC2Filters ? 'Search' : 'Search here...',
                     },
                     topFilterPanel: {
                         searchPlaceholderText: 'i18n.topFilterPanel.searchPlaceholderText',

@@ -9,8 +9,31 @@ import setup from '../../Testing/Utils/Settings';
 import { testAccessibility } from '../../Testing/Utils/a11yTest';
 
 const renderCardsGrid = setup(Grid, DEFAULT_PROPS);
+const originalUrl = window.location.href;
 
 describe('Consonant/Grid', () => {
+    afterEach(() => {
+        window.history.replaceState({}, '', originalUrl);
+    });
+
+    test.each(['', '?c=c1', '?c=c20'])('should retain authored gutter styling without the C2 opt-in for "%s"', (query) => {
+        window.history.replaceState({}, '', `/${query}`);
+        renderCardsGrid({}, { collection: { layout: { gutter: '2x' } } });
+
+        const gridElement = screen.getByTestId('consonant-CardsGrid');
+        expect(gridElement).not.toHaveClass('consonant-CardsGrid--c2');
+        expect(gridElement).toHaveClass('consonant-CardsGrid--with2xGutter');
+    });
+
+    test.each(['1x', '2x', '3x', '4x'])('should enable C2 spacing regardless of the authored %s gutter class', (gutter) => {
+        window.history.replaceState({}, '', '?caashost=localhost&c=c2');
+        renderCardsGrid({}, { collection: { layout: { gutter } } });
+
+        const gridElement = screen.getByTestId('consonant-CardsGrid');
+        expect(gridElement).toHaveClass('consonant-CardsGrid--c2');
+        expect(gridElement).toHaveClass(`consonant-CardsGrid--with${gutter}Gutter`);
+    });
+
     test('should render 1 card if on page 1 and 1 card rendered per page', () => {
         renderCardsGrid({ page: 1 });
 

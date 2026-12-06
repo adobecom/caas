@@ -43,6 +43,24 @@ beforeEach(() => {
     window.history.replaceState(null, '', window.location.pathname);
 });
 describe('Consonant/Container/Left Filter', () => {
+    test.each([
+        ['', false],
+        ['?c=c1', false],
+        ['?caashost=localhost&c=c2', true],
+    ])('should enable the C2 wrapper layout only for its URL opt-in: "%s"', async (query, useC2) => {
+        window.history.replaceState(null, '', `/${query}`);
+        const configToUse = {
+            ...config,
+            filterPanel: { ...config.filterPanel, enabled: true, type: 'left' },
+        };
+
+        await act(async () => render(<Container config={configToUse} />));
+
+        const wrapper = screen.getByTestId('consonant-LeftFilters').closest('.consonant-Wrapper');
+        expect(wrapper).toHaveClass('consonant-Wrapper--withLeftFilter');
+        expect(wrapper.classList.contains('consonant-Wrapper--c2')).toBe(useC2);
+    });
+
     test('Should be able to render the left filter', async () => {
         const configToUse = config;
         configToUse.filterPanel.type = 'left';

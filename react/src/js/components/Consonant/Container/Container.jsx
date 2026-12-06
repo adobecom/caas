@@ -1781,6 +1781,7 @@ const Container = (props) => {
      */
     const wrapperClass = classNames({
         'consonant-Wrapper': true,
+        'consonant-Wrapper--c2': new URLSearchParams(globalThis.location.search).get('c') === 'c2',
         'consonant-Wrapper--32MarginContainer': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_100_VW_32_MARGIN,
         'consonant-Wrapper--83PercentContainier': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_83_VW,
         'consonant-Wrapper--1200MaxWidth': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_1200_PX,

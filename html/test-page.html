@@ -41,6 +41,8 @@
     </div>
 
     <script>
+        const searchParams = new URLSearchParams(location.search);
+        const useC2Filters = window.innerWidth >= 1200 && searchParams.get('c') === 'c2';
         let config = {
             "collection": {
                 "mode": "lightest",
@@ -106,8 +108,8 @@
                 "filterLogic": "or",
                 "i18n": {
                     "leftPanel": {
-                        "header": "Refine Your Results",
-                        "clearAllFiltersText": "Clear All",
+                        "header": useC2Filters ? "Filters" : "Refine Your Results",
+                        "clearAllFiltersText": useC2Filters ? "Clear" : "Clear All",
                         "mobile": {
                             "filtersBtnLabel": "Filters",
                             "panel": {
@@ -216,7 +218,6 @@
             "customCard": ["return `<div>Please author a valid custom card key<\/div>`"]
         };
 
-        const searchParams = new URLSearchParams(location.search);
         const newState = searchParams?.get('state');
         const newProps = newState?.split(",");
         if (newProps) {

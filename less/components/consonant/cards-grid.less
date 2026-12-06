@@ -8,6 +8,7 @@
 - .consonant-CardsGrid--4up;
 - .consonant-CardsGrid--5up;
 - .consonant-CardsGrid--doubleWideCards;
+- .consonant-CardsGrid--c2;
 */
 .consonant {
     &-CardsGrid {
@@ -59,6 +60,10 @@
         &--with4xGutter {
             gap: @consonant-CardsGrid-gutterSize * 4;
             padding-bottom: @consonant-CardsGrid-gutterSize * 4;
+        }
+
+        &.consonant-CardsGrid--c2 {
+            gap: 12px;
         }
 
         /* Cards variations */

@@ -9,13 +9,43 @@ import { testAccessibility } from '../../../Testing/Utils/a11yTest';
 import { Info } from '../Info';
 import {
     DEFAULT_PROPS,
+    DESKTOP_WIDTH,
     NON_DESKTOP_WIDTH,
 } from '../../../Testing/Constants/FiltersInfo';
 
 
 const renderFiltersInfo = setup(Info, DEFAULT_PROPS);
+const originalUrl = window.location.href;
 
 describe('Consonant/Filters/Left/Filters Info', () => {
+    afterEach(() => {
+        window.history.replaceState({}, '', originalUrl);
+    });
+
+    test.each(['', '?c=c1'])('should retain the legacy results count for URL query "%s"', (query) => {
+        window.history.replaceState({}, '', `/${query}`);
+        renderFiltersInfo({ cardsQty: 25 });
+
+        expect(screen.getByTestId('consonant-FiltersInfo-results')).toHaveTextContent('25 Results');
+    });
+
+    test.each([DESKTOP_WIDTH, NON_DESKTOP_WIDTH])('should omit C2 results while preserving the title and sort at width %i', (windowWidth) => {
+        window.history.replaceState({}, '', '?caashost=localhost&c=c2');
+        renderFiltersInfo({ windowWidth, cardsQty: 25, sortOptions: [{ sort: 'featured' }] });
+
+        expect(screen.queryByTestId('consonant-FiltersInfo-results')).not.toBeInTheDocument();
+        expect(screen.getByTestId('consonant-FiltersInfo-title')).toBeInTheDocument();
+        expect(screen.getByTestId('consonant-Select')).toBeInTheDocument();
+    });
+
+    test('should not leave an empty C2 info wrapper when no title is authored', () => {
+        window.history.replaceState({}, '', '?c=c2');
+        renderFiltersInfo({}, { collection: { showTotalResults: true, i18n: { title: '' } } });
+
+        expect(screen.queryByTestId('consonant-FiltersInfo-results')).not.toBeInTheDocument();
+        expect(screen.getByTestId('consonant-FiltersInfo').querySelector('.consonant-FiltersInfo-wrapper')).not.toBeInTheDocument();
+    });
+
     test('should be able to render without title', () => {
         renderFiltersInfo({}, { collection: { i18n: { title: '' } } });
 

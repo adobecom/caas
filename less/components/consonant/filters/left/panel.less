@@ -274,6 +274,116 @@
             &-chosenFilters {
                 display: flex;
             }
+
+            &--c2 {
+                width: 252px;
+                max-width: 252px;
+                padding: 8px 0 16px;
+
+                .consonant-LeftFilters {
+                    &-header {
+                        gap: 8px;
+                        padding: 0 0 20px;
+                        border-bottom: 0;
+                    }
+
+                    &-heading {
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: 8px;
+                        min-width: 0;
+                    }
+
+                    &-deskTitle {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        max-width: none;
+                    }
+
+                    &-icon {
+                        flex-shrink: 0;
+                    }
+
+                    &-results {
+                        .font(0.875rem, 1.1875rem, 700, @consonantAccessibleGray);
+                    }
+
+                    &-results strong {
+                        font-weight: inherit;
+                    }
+
+                    &-clearLink {
+                        flex-shrink: 0;
+                        font-weight: 700;
+                    }
+
+                    &-chosenFilters {
+                        gap: 8px 12px;
+                        margin-top: 0;
+                        padding-bottom: 24px;
+                    }
+
+                    &-chosenFilters .consonant-ChosenFilter {
+                        max-width: 100%;
+                        margin: 0;
+                        padding: 0 14px 0 0;
+                        border: 0;
+                        border-radius: 0;
+
+                        .font(0.875rem, 1.375rem, 400, @consonantAccessibleGray);
+
+                        &:before,
+                        &:after {
+                            right: 1px;
+                            background-color: currentColor;
+                        }
+                    }
+                }
+
+                > .consonant-Search {
+                    padding: 0 0 20px;
+
+                    .consonant-Search {
+                        &-inputTitle {
+                            .hide-all;
+                        }
+
+                        &-inputWrapper:after {
+                            left: auto;
+                            right: 16px;
+                            pointer-events: none;
+                        }
+
+                        &-input {
+                            min-height: 44px;
+                            padding: 0 44px 0 16px;
+                            border-radius: 24px;
+                            background-color: @consonantLightGrey75;
+
+                            &::placeholder {
+                                font-style: normal;
+                                color: @consonantAccessibleGray;
+                            }
+
+                            &:not(:placeholder-shown) {
+                                padding-right: 68px;
+                            }
+                        }
+
+                        &-input:placeholder-shown + .consonant-Search-inputClear {
+                            visibility: hidden;
+                            opacity: 0;
+                            pointer-events: none;
+                        }
+
+                        &-inputClear {
+                            right: 38px;
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -14,8 +14,39 @@ import {
 } from '../../../Testing/Constants/FilterPanelLeft';
 
 const renderFilterPanel = setup(Panel, DEFAULT_PROPS);
+const originalUrl = window.location.href;
+const renderC2FilterPanel = (props, config) => {
+    window.history.replaceState({}, '', '?c=c2');
+    return renderFilterPanel(props, config);
+};
 
 describe('Consonant/Left/Panel', () => {
+    afterEach(() => {
+        window.history.replaceState({}, '', originalUrl);
+    });
+
+    test.each(['', '?c=', '?c=c1', '?c=c20', '?c=C2', '?other=c2'])('should retain the legacy header for URL query "%s"', (query) => {
+        window.history.replaceState({}, '', `/${query}`);
+        const { config } = renderFilterPanel();
+        const panel = screen.getByTestId('consonant-LeftFilters');
+        const title = screen.getByRole('heading', { name: config.filterPanel.i18n.leftPanel.header });
+
+        expect(panel).not.toHaveClass('consonant-LeftFilters--c2');
+        expect(screen.queryByTestId('consonant-LeftFilters-results')).not.toBeInTheDocument();
+        expect(panel.querySelector('.consonant-LeftFilters-icon')).not.toBeInTheDocument();
+        expect(title.parentElement).toHaveClass('consonant-LeftFilters-header');
+    });
+
+    test.each(['?c=c2', '?caashost=localhost&c=c2'])('should opt into the new header for URL query "%s"', (query) => {
+        window.history.replaceState({}, '', query);
+        renderFilterPanel();
+        const panel = screen.getByTestId('consonant-LeftFilters');
+
+        expect(panel).toHaveClass('consonant-LeftFilters--c2');
+        expect(panel.querySelector('.consonant-LeftFilters-icon')).toBeInTheDocument();
+        expect(screen.getByTestId('consonant-LeftFilters-results')).toBeInTheDocument();
+    });
+
     test('should be able to render all filters', () => {
         const { props: { filters } } = renderFilterPanel();
 
@@ -31,6 +62,57 @@ describe('Consonant/Left/Panel', () => {
 
         const footerTotalResElement = screen.queryByTestId('consonant-LeftFilters-mobileFooterTotalResQty');
         expect(footerTotalResElement).not.toBeNull();
+    });
+
+    test.each([0, 25])('should render %i results beside the desktop title', (resQty) => {
+        const { config } = renderC2FilterPanel({ resQty });
+        const resultsElement = screen.getByTestId('consonant-LeftFilters-results');
+
+        expect(resultsElement).toHaveTextContent(`${resQty} Results`);
+        expect(resultsElement).toHaveAttribute('role', 'status');
+        expect(resultsElement).toHaveAttribute('aria-live', 'polite');
+        expect(resultsElement.parentElement).toHaveTextContent(config.filterPanel.i18n.leftPanel.header);
+        expect(resultsElement.closest('.consonant-LeftFilters-header')).not.toBeNull();
+    });
+
+    test('should use the authored results label in the desktop header', () => {
+        renderC2FilterPanel({ resQty: 25 }, {
+            collection: {
+                showTotalResults: true,
+                i18n: { totalResultsText: 'Matches: {total}' },
+            },
+        });
+
+        expect(screen.getByTestId('consonant-LeftFilters-results')).toHaveTextContent('Matches: 25');
+    });
+
+    test('should omit desktop results when disabled', () => {
+        renderC2FilterPanel({}, { collection: { showTotalResults: false } });
+
+        expect(screen.queryByTestId('consonant-LeftFilters-results')).not.toBeInTheDocument();
+    });
+
+    test('should keep the results count in the footer on mobile', () => {
+        const { config } = renderC2FilterPanel({ resQty: 25, windowWidth: NON_DESKTOP_WIDTH });
+        const resultsText = config.filterPanel.i18n.leftPanel.mobile.panel.totalResultsText;
+
+        expect(screen.queryByTestId('consonant-LeftFilters-results')).not.toBeInTheDocument();
+        expect(screen.getByTestId('consonant-LeftFilters')).not.toHaveClass('consonant-LeftFilters--c2');
+        expect(document.querySelector('.consonant-LeftFilters-icon')).not.toBeInTheDocument();
+        expect(screen.getByTestId('consonant-LeftFilters-mobileFooterTotalResQty')).toHaveTextContent(resultsText.replace('{total}', '25'));
+    });
+
+    test('should remove a chosen filter using its existing handler', () => {
+        const { props: { onSelectedFilterClick } } = renderC2FilterPanel({
+            filters: selectedAllFilters,
+            selectedFiltersQty: 1,
+        });
+        const [chosenFilter] = screen.getAllByTestId('consonant-ChosenFilter');
+        const [filter] = selectedAllFilters;
+
+        fireEvent.click(chosenFilter);
+
+        expect(onSelectedFilterClick).toHaveBeenCalledWith(filter.id, filter.items[0].id, false);
     });
 
     test('should be able to render mobile/tablet elements when filters selected', () => {
@@ -111,5 +193,6 @@ describe('Consonant/Left/Panel', () => {
     // Accessibility test with jest-axe
     describe('Accessibility', () => {
         testAccessibility(renderFilterPanel, {}, 'Left Filter Panel');
+        testAccessibility(renderC2FilterPanel, {}, 'C2 Left Filter Panel');
     });
 });
