@@ -1774,6 +1774,7 @@ const Container = (props) => {
     const filterStr = selectedFiltersItemsQty ? filterNames : 'No Filters';
     const searchQueryStr = searchQuery || 'None';
     const collectionAnalytics = `${collectionStr}Card Collection | Filters: ${filterStr}| Search Query: ${searchQueryStr}`;
+    const c2StyleEnabled = document.querySelector('meta[name="c2style"]')?.getAttribute('content') === 'on';
     /**
      * Class name for the consonant wrapper:
      * whether consonant wrapper contains left filter;
@@ -1781,6 +1782,7 @@ const Container = (props) => {
      */
     const wrapperClass = classNames({
         'consonant-Wrapper': true,
+        'consonant-Wrapper--c2': c2StyleEnabled,
         'consonant-Wrapper--32MarginContainer': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_100_VW_32_MARGIN,
         'consonant-Wrapper--83PercentContainier': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_83_VW,
         'consonant-Wrapper--1200MaxWidth': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_1200_PX,

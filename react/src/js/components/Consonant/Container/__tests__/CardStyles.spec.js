@@ -68,6 +68,34 @@ describe('Container Component - Intersection Observer', () => {
     beforeEach(() => {
         setupIntersectionObserverMock();
     });
+
+    describe('Consonant/Container/C2 style opt-in', () => {
+        afterEach(() => {
+            document.head.querySelectorAll('meta[name="c2style"]').forEach(meta => meta.remove());
+        });
+
+        test.each([
+            ['on', true],
+            ['off', false],
+            ['', false],
+            ['ON', false],
+            [null, false],
+        ])('applies the C2 class on the first render only when content is on (%s)', async (content, enabled) => {
+            if (content !== null) {
+                const meta = document.createElement('meta');
+                meta.setAttribute('name', 'c2style');
+                meta.setAttribute('content', content);
+                document.head.appendChild(meta);
+            }
+
+            await act(async () => {
+                const { container } = render(<Container config={config} />);
+                const wrapper = container.querySelector('[data-caas-collection]');
+                expect(wrapper).toHaveClass('consonant-Wrapper');
+                expect(wrapper.classList.contains('consonant-Wrapper--c2')).toBe(enabled);
+            });
+        });
+    });
     test('should set hasFetched and visibleStamp when box is in view', () => {
         const configToUse = { ...config, collection: { ...config.collection, lazyLoad: true } };
         const { container } = render(<Container config={configToUse} />);
