@@ -1,5 +1,12 @@
 
 
+## [0.69.40](https://github.com/adobecom/caas/compare/0.69.39...0.69.40) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/preset-react from 7.29.7 to 7.29.17 ([#731](https://github.com/adobecom/caas/issues/731)) ([41147d7](https://github.com/adobecom/caas/commit/41147d706fd59caf63acb5e402f4960153afd6d0))
+
 ## [0.69.39](https://github.com/adobecom/caas/compare/0.69.38...0.69.39) (2026-12-07)
 
 
