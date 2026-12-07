@@ -1,5 +1,12 @@
 
 
+## [0.69.37](https://github.com/adobecom/caas/compare/0.69.36...0.69.37) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/plugin-transform-class-properties ([#728](https://github.com/adobecom/caas/issues/728)) ([242ab36](https://github.com/adobecom/caas/commit/242ab36fb6f4d22f05dff7a50c67e32da269f442))
+
 ## [0.69.36](https://github.com/adobecom/caas/compare/0.69.35...0.69.36) (2026-12-03)
 
 ## [0.69.35](https://github.com/adobecom/caas/compare/0.69.34...0.69.35) (2026-12-03)
