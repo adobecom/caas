@@ -1,5 +1,12 @@
 
 
+## [0.69.38](https://github.com/adobecom/caas/compare/0.69.37...0.69.38) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @wdio/devtools-service from 11.2.0 to 11.3.0 ([#729](https://github.com/adobecom/caas/issues/729)) ([9944173](https://github.com/adobecom/caas/commit/99441738da22f481f32a8c8eb969b914e3b99a58))
+
 ## [0.69.37](https://github.com/adobecom/caas/compare/0.69.36...0.69.37) (2026-12-07)
 
 
