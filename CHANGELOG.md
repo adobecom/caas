@@ -1,5 +1,12 @@
 
 
+## [0.69.39](https://github.com/adobecom/caas/compare/0.69.38...0.69.39) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/plugin-transform-object-rest-spread ([#730](https://github.com/adobecom/caas/issues/730)) ([7cb64ae](https://github.com/adobecom/caas/commit/7cb64aee868b7abf2e89402dba3aaa7e9b202b67))
+
 ## [0.69.38](https://github.com/adobecom/caas/compare/0.69.37...0.69.38) (2026-12-07)
 
 
