@@ -9,13 +9,56 @@ import { testAccessibility } from '../../../Testing/Utils/a11yTest';
 import { Info } from '../Info';
 import {
     DEFAULT_PROPS,
+    DESKTOP_WIDTH,
     NON_DESKTOP_WIDTH,
 } from '../../../Testing/Constants/FiltersInfo';
 
 
 const renderFiltersInfo = setup(Info, DEFAULT_PROPS);
+const originalUrl = window.location.href;
 
 describe('Consonant/Filters/Left/Filters Info', () => {
+    afterEach(() => {
+        window.history.replaceState({}, '', originalUrl);
+    });
+
+    test.each(['', '?c=c2'])('should retain the legacy results count without the C2 prop for URL "%s"', (query) => {
+        window.history.replaceState({}, '', `/${query}`);
+        renderFiltersInfo({ cardsQty: 25 });
+
+        expect(screen.getByTestId('consonant-FiltersInfo-results')).toHaveTextContent('25 Results');
+    });
+
+    test('should omit duplicate C2 desktop results while preserving the title and sort', () => {
+        renderFiltersInfo({
+            useC2Caas: true,
+            enabled: true,
+            windowWidth: DESKTOP_WIDTH,
+            cardsQty: 25,
+            sortOptions: [{ sort: 'featured' }],
+        });
+
+        expect(screen.queryByTestId('consonant-FiltersInfo-results')).not.toBeInTheDocument();
+        expect(screen.getByTestId('consonant-FiltersInfo-title')).toBeInTheDocument();
+        expect(screen.getByTestId('consonant-Select')).toBeInTheDocument();
+    });
+
+    test('should not leave an empty C2 info wrapper when no title is authored', () => {
+        renderFiltersInfo({ useC2Caas: true, enabled: true }, { collection: { showTotalResults: true, i18n: { title: '' } } });
+
+        expect(screen.queryByTestId('consonant-FiltersInfo-results')).not.toBeInTheDocument();
+        expect(screen.getByTestId('consonant-FiltersInfo').querySelector('.consonant-FiltersInfo-wrapper')).not.toBeInTheDocument();
+    });
+
+    test.each([
+        [NON_DESKTOP_WIDTH, true],
+        [DESKTOP_WIDTH, false],
+    ])('should preserve C2 results at width %i with panel enabled %s', (windowWidth, enabled) => {
+        renderFiltersInfo({ useC2Caas: true, windowWidth, enabled, cardsQty: 25 });
+
+        expect(screen.getByTestId('consonant-FiltersInfo-results')).toHaveTextContent('25 Results');
+    });
+
     test('should be able to render without title', () => {
         renderFiltersInfo({}, { collection: { i18n: { title: '' } } });
 

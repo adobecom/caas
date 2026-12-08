@@ -36,6 +36,7 @@ const cardsGridType = {
     // eslint-disable-next-line react/forbid-prop-types
     forwardedRef: object,
     renderOverlay: bool,
+    useC2Caas: bool,
 };
 
 const defaultProps = {
@@ -46,6 +47,7 @@ const defaultProps = {
     isAriaLiveActive: false,
     forwardedRef: null,
     renderOverlay: false,
+    useC2Caas: false,
 };
 
 /**
@@ -74,6 +76,7 @@ const Grid = (props) => {
         // eslint-disable-next-line react/forbid-prop-types
         forwardedRef,
         renderOverlay,
+        useC2Caas,
     } = props;
 
     /**
@@ -109,6 +112,7 @@ const Grid = (props) => {
      */
     const gridClass = classNames({
         'consonant-CardsGrid': true,
+        'consonant-CardsGrid--c2': useC2Caas,
         'consonant-CardsGrid--2up': cardsGridLayout === GRID_TYPE.TWO_UP,
         'consonant-CardsGrid--3up': cardsGridLayout === GRID_TYPE.THREE_UP,
         'consonant-CardsGrid--4up': cardsGridLayout === GRID_TYPE.FOUR_UP,

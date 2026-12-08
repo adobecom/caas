@@ -32,11 +32,25 @@ npm run start
 
 ### C2 collection style opt-in
 
-Add `<meta name="c2style" content="on">` to the page's `<head>` before initializing
-collections to apply `consonant-Wrapper--c2` to each collection wrapper on its first
-render. Scope C2 styles to that class. The class is a styling hook only; it does
-not introduce visual styles or change the authored card style. An absent tag or
-any content value other than exactly `on` preserves existing styling.
+Collections retain their existing appearance by default. An explicit `c` URL
+parameter takes precedence: `?c=c2` enables C2, while any other value disables it.
+When `c` is absent, `<meta name="c2caas" content="on">` in the page's `<head>` enables
+C2 before the first render. Only the exact values `c2` and `on` enable C2.
+For example: `/html/test-page.html?c=c2` or a page with the metadata tag and no `c`
+parameter. `?c=c1` disables C2 even when the metadata is `on`.
+
+C2 includes a new desktop filter header, inline result count, rounded search
+field, and borderless selected filters.
+The count follows `collection.showTotalResults` and `collection.i18n.totalResultsText`;
+title and clear-button labels remain authored under `filterPanel.i18n.leftPanel`,
+with optional `c2Header` falling back to the existing `header`.
+On desktop with an enabled C2 left panel, the collection info bar no longer repeats
+the result count. Mobile and disabled-panel result counts are preserved.
+The demo pages use "Filters" and "Clear" labels only when opted in.
+The C2 desktop filter panel is 252px wide, with a 16px gap to the collection.
+Mobile filter controls are unchanged.
+C2 card grids use a 12px gap at every viewport width, regardless of the authored
+gutter class. Without the opt-in, the authored gutter spacing is preserved.
 
 ## Contributing
 

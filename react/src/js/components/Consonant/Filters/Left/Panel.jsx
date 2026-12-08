@@ -13,6 +13,7 @@ import {
 import Item from './Item';
 import { useConfig } from '../../Helpers/hooks';
 import { filterType } from '../../types/config';
+import { RenderTotalResults } from '../../Helpers/rendering';
 import ChosenFilter from './Desktop-Only/ChosenItem';
 import { Title as MobileTitle } from './Mobile-Only/Title';
 import { Title as DesktopTitle } from './Desktop-Only/Title';
@@ -40,6 +41,7 @@ const leftFilterPanelType = {
     onClearFilterItems: func.isRequired,
     onSelectedFilterClick: func.isRequired,
     onMobileFiltersToggleClick: func.isRequired,
+    useC2Caas: bool,
 };
 
 const defaultProps = {
@@ -48,6 +50,7 @@ const defaultProps = {
     selectedFiltersQty: 0,
     showMobileFilters: false,
     windowWidth: window.innerWidth,
+    useC2Caas: false,
 };
 
 /**
@@ -89,6 +92,7 @@ const LeftFilterPanel = forwardRef(({
     searchComponent,
     bookmarkComponent,
     windowWidth,
+    useC2Caas,
 }, ref) => {
     const getConfig = useConfig();
 
@@ -96,11 +100,13 @@ const LeftFilterPanel = forwardRef(({
      **** Authored Configs ****
      */
     const showTotalResults = getConfig('collection', 'showTotalResults');
+    const totalResultsText = getConfig('collection', 'i18n.totalResultsText');
     const clearAllFiltersText = getConfig('filterPanel', 'i18n.leftPanel.clearAllFiltersText');
     const clearAllFiltersAriaLabel = getConfig('filterPanel', 'i18n.leftPanel.clearAllFiltersAriaLabel');
     const bookmarksEnabled = getConfig('bookmarks', 'leftFilterPanel.showBookmarksFilter');
     const searchEnabled = getConfig('search', 'enabled');
     const panelHeader = getConfig('filterPanel', 'i18n.leftPanel.header');
+    const c2PanelHeader = getConfig('filterPanel', 'i18n.leftPanel.c2Header') || panelHeader;
     const showTotalResultsText = getConfig('filterPanel', 'i18n.leftPanel.mobile.panel.totalResultsText');
     const clearFilterText = getConfig('filterPanel', 'i18n.leftPanel.mobile.panel.clearFilterText');
     const leftPanelMobileHeader = getConfig('filterPanel', 'i18n.leftPanel.mobile.panel.header');
@@ -129,6 +135,7 @@ const LeftFilterPanel = forwardRef(({
      * @type {Boolean}
      */
     const DESKTOP_SCREEN_SIZE = windowWidth >= DESKTOP_MIN_WIDTH;
+    const useC2Filters = DESKTOP_SCREEN_SIZE && useC2Caas;
 
     /**
      * Whether the current viewport width fits tablets or mobile devices
@@ -162,6 +169,7 @@ const LeftFilterPanel = forwardRef(({
     const filtersClass = classNames({
         'consonant-LeftFilters': true,
         'consonant-LeftFilters is-opened': showMobileFilters,
+        'consonant-LeftFilters--c2': useC2Filters,
     });
 
     /**
@@ -206,7 +214,24 @@ const LeftFilterPanel = forwardRef(({
                     ref={ref}
                     onKeyDown={handleMobileBackButtonShiftTab} />
                 }
-                {DESKTOP_SCREEN_SIZE &&
+                {useC2Filters &&
+                <div className="consonant-LeftFilters-heading">
+                    <DesktopTitle
+                        panelHeader={c2PanelHeader}
+                        HeadingLevel={HeadingLevel}
+                        showIcon />
+                    {showTotalResults &&
+                    <div
+                        data-testid="consonant-LeftFilters-results"
+                        className="consonant-LeftFilters-results"
+                        role="status"
+                        aria-live="polite">
+                        {RenderTotalResults(totalResultsText, resQty)}
+                    </div>
+                    }
+                </div>
+                }
+                {DESKTOP_SCREEN_SIZE && !useC2Filters &&
                 <DesktopTitle
                     panelHeader={panelHeader}
                     HeadingLevel={HeadingLevel} />

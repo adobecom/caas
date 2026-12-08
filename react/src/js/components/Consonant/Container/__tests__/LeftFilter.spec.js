@@ -17,6 +17,7 @@ import cards from '../../Testing/Mocks/cards.json';
 
 const DESKTOP_WIDTH = 1800;
 const TABLET_MIN_WIDTH = 768;
+const originalWidth = window.innerWidth;
 
 global.fetch = jest.fn(() =>
     Promise.resolve({
@@ -42,7 +43,63 @@ jestMocks.lana();
 beforeEach(() => {
     window.history.replaceState(null, '', window.location.pathname);
 });
+afterEach(() => {
+    document.head.querySelectorAll('meta[name="c2caas"]').forEach(meta => meta.remove());
+    window.innerWidth = originalWidth;
+});
+
 describe('Consonant/Container/Left Filter', () => {
+    test.each([
+        ['', null, DESKTOP_WIDTH, false],
+        ['', 'on', DESKTOP_WIDTH, true],
+        ['', 'off', DESKTOP_WIDTH, false],
+        ['', 'ON', DESKTOP_WIDTH, false],
+        ['?c=c1', 'on', DESKTOP_WIDTH, false],
+        ['?c=', 'on', DESKTOP_WIDTH, false],
+        ['?c=C2', 'on', DESKTOP_WIDTH, false],
+        ['?caashost=localhost&c=c2', null, DESKTOP_WIDTH, true],
+        ['?c=c2', 'off', DESKTOP_WIDTH, true],
+        ['?other=c2', 'on', DESKTOP_WIDTH, true],
+        ['', 'on', TABLET_MIN_WIDTH, true],
+        ['?c=c2', null, TABLET_MIN_WIDTH, true],
+    ])('shares the C2 trigger across the collection (%s, meta %s, width %i)', async (query, content, width, useC2) => {
+        window.history.replaceState(null, '', `/${query}`);
+        window.innerWidth = width;
+        if (content !== null) {
+            const meta = document.createElement('meta');
+            meta.setAttribute('name', 'c2caas');
+            meta.setAttribute('content', content);
+            document.head.appendChild(meta);
+        }
+        const configToUse = {
+            ...config,
+            collection: { ...config.collection, showTotalResults: true },
+            filterPanel: { ...config.filterPanel, enabled: true, type: 'left' },
+        };
+
+        await act(async () => {
+            const { container } = render(<Container config={configToUse} />);
+            const wrapper = container.querySelector('[data-caas-collection]');
+            expect(wrapper.classList.contains('consonant-Wrapper--c2')).toBe(useC2);
+        });
+
+        const panel = screen.getByTestId('consonant-LeftFilters');
+        const wrapper = panel.closest('.consonant-Wrapper');
+        expect(wrapper).toHaveClass('consonant-Wrapper--withLeftFilter');
+        expect(wrapper.classList.contains('consonant-Wrapper--c2')).toBe(useC2);
+        expect(screen.getByTestId('consonant-CardsGrid').classList.contains('consonant-CardsGrid--c2')).toBe(useC2);
+
+        const useC2Desktop = useC2 && width >= 1200;
+        expect(panel.classList.contains('consonant-LeftFilters--c2')).toBe(useC2Desktop);
+        if (useC2Desktop) {
+            expect(screen.getByTestId('consonant-LeftFilters-results')).toBeInTheDocument();
+            expect(screen.queryByTestId('consonant-FiltersInfo-results')).not.toBeInTheDocument();
+        } else {
+            expect(screen.queryByTestId('consonant-LeftFilters-results')).not.toBeInTheDocument();
+            expect(screen.getByTestId('consonant-FiltersInfo-results')).toBeInTheDocument();
+        }
+    });
+
     test('Should be able to render the left filter', async () => {
         const configToUse = config;
         configToUse.filterPanel.type = 'left';

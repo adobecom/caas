@@ -24,6 +24,7 @@ const InfoType = {
     searchComponent: node.isRequired,
     onMobileFiltersToggleClick: func.isRequired,
     sortOptions: arrayOf(shape(sortOptionType)).isRequired,
+    useC2Caas: bool,
 };
 
 const defaultProps = {
@@ -31,6 +32,7 @@ const defaultProps = {
     filtersQty: 0,
     selectedFiltersQty: 0,
     windowWidth: window.innerWidth,
+    useC2Caas: false,
 };
 
 /**
@@ -64,6 +66,7 @@ const Info = forwardRef((props, ref) => {
         sortComponent,
         sortOptions,
         windowWidth,
+        useC2Caas,
     } = props;
 
     const getConfig = useConfig();
@@ -121,7 +124,9 @@ const Info = forwardRef((props, ref) => {
      */
     const shouldRenderMobileInfo = NOT_DESKTOP_SCREEN_SIZE && filtersQty > 0 && enabled;
 
-    const shouldRenderInnerWrapper = title || showTotalResults;
+    const shouldRenderTotalResults = showTotalResults
+        && !(useC2Caas && !NOT_DESKTOP_SCREEN_SIZE && enabled);
+    const shouldRenderInnerWrapper = title || shouldRenderTotalResults;
 
     /**
      * Class name for the left filters info:
@@ -172,7 +177,7 @@ const Info = forwardRef((props, ref) => {
                     {title}
                 </HeadingLevel>
                 }
-                {showTotalResults &&
+                {shouldRenderTotalResults &&
                 <div
                     data-testid="consonant-FiltersInfo-results"
                     className="consonant-FiltersInfo-results"

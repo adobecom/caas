@@ -70,8 +70,12 @@ describe('Container Component - Intersection Observer', () => {
     });
 
     describe('Consonant/Container/C2 style opt-in', () => {
+        beforeEach(() => {
+            window.history.replaceState(null, '', window.location.pathname);
+        });
+
         afterEach(() => {
-            document.head.querySelectorAll('meta[name="c2style"]').forEach(meta => meta.remove());
+            document.head.querySelectorAll('meta[name="c2caas"]').forEach(meta => meta.remove());
         });
 
         test.each([
@@ -83,7 +87,7 @@ describe('Container Component - Intersection Observer', () => {
         ])('applies the C2 class on the first render only when content is on (%s)', async (content, enabled) => {
             if (content !== null) {
                 const meta = document.createElement('meta');
-                meta.setAttribute('name', 'c2style');
+                meta.setAttribute('name', 'c2caas');
                 meta.setAttribute('content', content);
                 document.head.appendChild(meta);
             }
