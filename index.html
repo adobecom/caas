@@ -59,7 +59,7 @@
     <script type="text/javascript" src="./dist/main.min.js"></script>
 
     <script type="text/javascript">
-        const c2UrlParam = new URLSearchParams(location.search).get('c');
+        const c2UrlParam = new URLSearchParams(location.search).get('v');
         const useC2Caas = c2UrlParam !== null
             ? c2UrlParam === 'c2'
             : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on';

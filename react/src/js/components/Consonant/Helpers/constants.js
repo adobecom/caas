@@ -141,6 +141,7 @@ export const THEME_TYPE = {
  * @type {Object}
  */
 export const DEFAULT_CONFIG = {
+    style: '',
     collection: {
         mode: '',
         layout: {

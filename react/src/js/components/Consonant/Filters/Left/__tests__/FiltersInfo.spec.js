@@ -22,7 +22,7 @@ describe('Consonant/Filters/Left/Filters Info', () => {
         window.history.replaceState({}, '', originalUrl);
     });
 
-    test.each(['', '?c=c2'])('should retain the legacy results count without the C2 prop for URL "%s"', (query) => {
+    test.each(['', '?v=c2'])('should retain the legacy results count without the C2 prop for URL "%s"', (query) => {
         window.history.replaceState({}, '', `/${query}`);
         renderFiltersInfo({ cardsQty: 25 });
 

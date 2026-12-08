@@ -159,6 +159,7 @@ const Container = (props) => {
     const targetEnabled = getConfig('target', 'enabled');
     const useLastViewedSession = getConfig('target', 'lastViewedSession');
     const authoredMode = getConfig('collection', 'mode');
+    const authoredStyle = getConfig('style', '');
     const authoredLayoutContainer = getConfig('collection', 'layout.container');
     const showEmptyFilters = getConfig('filterPanel', 'showEmptyFilters');
     const eventFilter = getConfig('filterPanel', 'eventFilter');
@@ -1774,10 +1775,10 @@ const Container = (props) => {
     const filterStr = selectedFiltersItemsQty ? filterNames : 'No Filters';
     const searchQueryStr = searchQuery || 'None';
     const collectionAnalytics = `${collectionStr}Card Collection | Filters: ${filterStr}| Search Query: ${searchQueryStr}`;
-    const v2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
-    const useC2Caas = v2UrlParam !== null
-        ? v2UrlParam === 'c2'
-        : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on';
+    const c2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
+    const useC2Caas = authoredStyle === 'consonant-2' || (c2UrlParam !== null
+        ? c2UrlParam === 'c2'
+        : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on');
     /**
      * Class name for the consonant wrapper:
      * whether consonant wrapper contains left filter;

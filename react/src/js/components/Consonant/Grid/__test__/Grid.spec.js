@@ -16,7 +16,7 @@ describe('Consonant/Grid', () => {
         window.history.replaceState({}, '', originalUrl);
     });
 
-    test.each(['', '?c=c2'])('should retain authored gutter styling without the C2 prop regardless of URL "%s"', (query) => {
+    test.each(['', '?v=c2'])('should retain authored gutter styling without the C2 prop regardless of URL "%s"', (query) => {
         window.history.replaceState({}, '', `/${query}`);
         renderCardsGrid({}, { collection: { layout: { gutter: '2x' } } });
 

@@ -50,19 +50,32 @@ afterEach(() => {
 
 describe('Consonant/Container/Left Filter', () => {
     test.each([
-        ['', null, DESKTOP_WIDTH, false],
-        ['', 'on', DESKTOP_WIDTH, true],
-        ['', 'off', DESKTOP_WIDTH, false],
-        ['', 'ON', DESKTOP_WIDTH, false],
-        ['?c=c1', 'on', DESKTOP_WIDTH, false],
-        ['?c=', 'on', DESKTOP_WIDTH, false],
-        ['?c=C2', 'on', DESKTOP_WIDTH, false],
-        ['?caashost=localhost&c=c2', null, DESKTOP_WIDTH, true],
-        ['?c=c2', 'off', DESKTOP_WIDTH, true],
-        ['?other=c2', 'on', DESKTOP_WIDTH, true],
-        ['', 'on', TABLET_MIN_WIDTH, true],
-        ['?c=c2', null, TABLET_MIN_WIDTH, true],
-    ])('shares the C2 trigger across the collection (%s, meta %s, width %i)', async (query, content, width, useC2) => {
+        ['', null, DESKTOP_WIDTH, undefined, false],
+        ['', 'on', DESKTOP_WIDTH, undefined, true],
+        ['', 'off', DESKTOP_WIDTH, undefined, false],
+        ['', 'ON', DESKTOP_WIDTH, undefined, false],
+        ['?v=c1', 'on', DESKTOP_WIDTH, undefined, false],
+        ['?v=', 'on', DESKTOP_WIDTH, undefined, false],
+        ['?v=C2', 'on', DESKTOP_WIDTH, undefined, false],
+        ['?caashost=localhost&v=c2', null, DESKTOP_WIDTH, undefined, true],
+        ['?v=c2', 'off', DESKTOP_WIDTH, undefined, true],
+        ['?c=c2', null, DESKTOP_WIDTH, undefined, false],
+        ['?c=c1', 'on', DESKTOP_WIDTH, undefined, true],
+        ['?c=c2&v=c1', 'on', DESKTOP_WIDTH, undefined, false],
+        ['?c=c1&v=c2', 'off', DESKTOP_WIDTH, undefined, true],
+        ['?other=c2', 'on', DESKTOP_WIDTH, undefined, true],
+        ['', 'on', TABLET_MIN_WIDTH, undefined, true],
+        ['?v=c2', null, TABLET_MIN_WIDTH, undefined, true],
+        ['', null, DESKTOP_WIDTH, 'consonant-2', true],
+        ['?v=c1', 'off', DESKTOP_WIDTH, 'consonant-2', true],
+        ['?v=', null, DESKTOP_WIDTH, 'consonant-2', true],
+        ['?v=c1', 'off', TABLET_MIN_WIDTH, 'consonant-2', true],
+        ['?v=c2', 'off', DESKTOP_WIDTH, 'consonant-1', true],
+        ['', 'on', DESKTOP_WIDTH, '', true],
+        ['', 'on', DESKTOP_WIDTH, 'consonant-1', true],
+        ['', null, DESKTOP_WIDTH, 'Consonant-2', false],
+        ['', null, DESKTOP_WIDTH, 'consonant-2 ', false],
+    ])('shares the C2 trigger across the collection (%s, meta %s, width %i, style %s)', async (query, content, width, style, useC2) => {
         window.history.replaceState(null, '', `/${query}`);
         window.innerWidth = width;
         if (content !== null) {
@@ -73,6 +86,7 @@ describe('Consonant/Container/Left Filter', () => {
         }
         const configToUse = {
             ...config,
+            style,
             collection: { ...config.collection, showTotalResults: true },
             filterPanel: { ...config.filterPanel, enabled: true, type: 'left' },
         };
@@ -98,6 +112,32 @@ describe('Consonant/Container/Left Filter', () => {
             expect(screen.queryByTestId('consonant-LeftFilters-results')).not.toBeInTheDocument();
             expect(screen.getByTestId('consonant-FiltersInfo-results')).toBeInTheDocument();
         }
+    });
+
+    test('uses only top-level style and keeps the opt-in scoped to its own collection', async () => {
+        const baseConfig = {
+            ...config,
+            collection: { ...config.collection, style: 'consonant-2' },
+            filterPanel: { ...config.filterPanel, enabled: true, type: 'left' },
+        };
+        const c2Config = {
+            ...baseConfig,
+            style: 'consonant-2',
+        };
+
+        await act(async () => render(
+            <>
+                <Container config={c2Config} />
+                <Container config={baseConfig} />
+            </>,
+        ));
+
+        const [c2Panel, legacyPanel] = screen.getAllByTestId('consonant-LeftFilters');
+        expect(c2Panel.closest('.consonant-Wrapper')).toHaveClass('consonant-Wrapper--c2');
+        expect(legacyPanel.closest('.consonant-Wrapper')).not.toHaveClass('consonant-Wrapper--c2');
+        const [c2Grid, legacyGrid] = screen.getAllByTestId('consonant-CardsGrid');
+        expect(c2Grid).toHaveClass('consonant-CardsGrid--c2');
+        expect(legacyGrid).not.toHaveClass('consonant-CardsGrid--c2');
     });
 
     test('Should be able to render the left filter', async () => {

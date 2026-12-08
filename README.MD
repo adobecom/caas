@@ -32,12 +32,29 @@ npm run start
 
 ### C2 collection style opt-in
 
-Collections retain their existing appearance by default. An explicit `c` URL
-parameter takes precedence: `?c=c2` enables C2, while any other value disables it.
-When `c` is absent, `<meta name="c2caas" content="on">` in the page's `<head>` enables
-C2 before the first render. Only the exact values `c2` and `on` enable C2.
-For example: `/html/test-page.html?c=c2` or a page with the metadata tag and no `c`
-parameter. `?c=c1` disables C2 even when the metadata is `on`.
+Collections retain their existing appearance by default. C2 is resolved before
+the first render in this order:
+
+1. Config: top-level `style: 'consonant-2'` enables C2 for that collection,
+   regardless of the URL or metadata. Other style values fall through.
+2. URL: when config does not enable C2, `?v=c2` enables it; any other explicit
+   `v` value disables it, even when metadata is `on`.
+3. Meta: when config does not enable C2 and `v` is absent,
+   `<meta name="c2caas" content="on">` in the page's `<head>` enables C2.
+
+All values are case-sensitive. For a collection-specific opt-in, set:
+
+```js
+const config = {
+    style: 'consonant-2',
+    collection: {
+        // Keep the collection's other configuration.
+    },
+};
+```
+
+Top-level `style` selects collection styling; it does not replace
+`collection.cardStyle`, which selects the individual card format.
 
 C2 includes a new desktop filter header, inline result count, rounded search
 field, and borderless selected filters. Filter styles are scoped to the parent

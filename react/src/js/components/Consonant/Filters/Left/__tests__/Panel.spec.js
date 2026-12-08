@@ -23,7 +23,7 @@ describe('Consonant/Left/Panel', () => {
         window.history.replaceState({}, '', originalUrl);
     });
 
-    test.each(['', '?c=c2'])('should retain the legacy header without the C2 prop, regardless of URL "%s"', (query) => {
+    test.each(['', '?v=c2'])('should retain the legacy header without the C2 prop, regardless of URL "%s"', (query) => {
         window.history.replaceState({}, '', `/${query}`);
         const { config } = renderFilterPanel();
         const panel = screen.getByTestId('consonant-LeftFilters');
@@ -35,7 +35,7 @@ describe('Consonant/Left/Panel', () => {
         expect(title.parentElement).toHaveClass('consonant-LeftFilters-header');
     });
 
-    test.each(['', '?c=c1'])('should use the C2 prop instead of URL query "%s"', (query) => {
+    test.each(['', '?v=c1'])('should use the C2 prop instead of URL query "%s"', (query) => {
         window.history.replaceState({}, '', query);
         renderC2FilterPanel();
         const panel = screen.getByTestId('consonant-LeftFilters');

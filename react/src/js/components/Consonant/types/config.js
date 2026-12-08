@@ -123,6 +123,7 @@ const SortType = {
 };
 
 export const configType = {
+    style: string,
     sort: shape(SortType),
     search: shape(SearchType),
     header: shape(HeaderType),
