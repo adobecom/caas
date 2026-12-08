@@ -99,14 +99,14 @@ const LeftFilterPanel = forwardRef(({
     /**
      **** Authored Configs ****
      */
-    const showTotalResults = getConfig('collection', 'showTotalResults');
+    const showTotalResults = useC2Caas || getConfig('collection', 'showTotalResults');
     const totalResultsText = getConfig('collection', 'i18n.totalResultsText');
-    const clearAllFiltersText = getConfig('filterPanel', 'i18n.leftPanel.clearAllFiltersText');
+    const clearAllFiltersText = useC2Caas ? "Clear" : getConfig('filterPanel', 'i18n.leftPanel.clearAllFiltersText');
     const clearAllFiltersAriaLabel = getConfig('filterPanel', 'i18n.leftPanel.clearAllFiltersAriaLabel');
     const bookmarksEnabled = getConfig('bookmarks', 'leftFilterPanel.showBookmarksFilter');
     const searchEnabled = getConfig('search', 'enabled');
     const panelHeader = getConfig('filterPanel', 'i18n.leftPanel.header');
-    const c2PanelHeader = getConfig('filterPanel', 'i18n.leftPanel.c2Header') || panelHeader;
+    const c2PanelHeader = getConfig('filterPanel', 'i18n.leftPanel.c2Header') || "Filters";
     const showTotalResultsText = getConfig('filterPanel', 'i18n.leftPanel.mobile.panel.totalResultsText');
     const clearFilterText = getConfig('filterPanel', 'i18n.leftPanel.mobile.panel.clearFilterText');
     const leftPanelMobileHeader = getConfig('filterPanel', 'i18n.leftPanel.mobile.panel.header');
@@ -216,7 +216,7 @@ const LeftFilterPanel = forwardRef(({
                 {useC2Filters &&
                 <div className="consonant-LeftFilters-heading">
                     <DesktopTitle
-                        panelHeader={c2PanelHeader}
+                        panelHeader={useC2Caas ? c2PanelHeader : panelHeader}
                         HeadingLevel={HeadingLevel}
                         showIcon />
                     {showTotalResults &&

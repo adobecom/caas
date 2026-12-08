@@ -1774,9 +1774,9 @@ const Container = (props) => {
     const filterStr = selectedFiltersItemsQty ? filterNames : 'No Filters';
     const searchQueryStr = searchQuery || 'None';
     const collectionAnalytics = `${collectionStr}Card Collection | Filters: ${filterStr}| Search Query: ${searchQueryStr}`;
-    const c2UrlParam = new URLSearchParams(globalThis.location.search).get('c');
-    const useC2Caas = c2UrlParam !== null
-        ? c2UrlParam === 'c2'
+    const v2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
+    const useC2Caas = v2UrlParam !== null
+        ? v2UrlParam === 'c2'
         : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on';
     /**
      * Class name for the consonant wrapper:
