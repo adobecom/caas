@@ -90,7 +90,7 @@ describe('Consonant/Container/Left Filter', () => {
         expect(screen.getByTestId('consonant-CardsGrid').classList.contains('consonant-CardsGrid--c2')).toBe(useC2);
 
         const useC2Desktop = useC2 && width >= 1200;
-        expect(panel.classList.contains('consonant-LeftFilters--c2')).toBe(useC2Desktop);
+        expect(panel).not.toHaveClass('consonant-LeftFilters--c2');
         if (useC2Desktop) {
             expect(screen.getByTestId('consonant-LeftFilters-results')).toBeInTheDocument();
             expect(screen.queryByTestId('consonant-FiltersInfo-results')).not.toBeInTheDocument();

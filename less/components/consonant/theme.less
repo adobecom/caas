@@ -219,6 +219,19 @@
     .consonant-u-theme@{name} {
         .themeDefs(@name);
 
+        &.consonant-Wrapper--c2 {
+            @media @consonant-desktop-up {
+                .consonant-LeftFilters .consonant-LeftFilters-results {
+                    color: @consonantGray800;
+                }
+
+                .consonant-LeftFilters .consonant-Search input {
+                    background-color: @consonantGray100;
+                    color: @consonantGray900;
+                }
+            }
+        }
+
         .consonant-CardsGrid .consonant {
             &-FiltersInfo {
                 &-title,
@@ -243,17 +256,6 @@
                     }
 
                     &-input {
-                        background-color: @consonantGray100;
-                        color: @consonantGray900;
-                    }
-                }
-
-                &--c2 {
-                    .consonant-LeftFilters-results {
-                        color: @consonantGray800;
-                    }
-
-                    .consonant-Search input {
                         background-color: @consonantGray100;
                         color: @consonantGray900;
                     }

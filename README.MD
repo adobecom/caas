@@ -40,7 +40,8 @@ For example: `/html/test-page.html?c=c2` or a page with the metadata tag and no 
 parameter. `?c=c1` disables C2 even when the metadata is `on`.
 
 C2 includes a new desktop filter header, inline result count, rounded search
-field, and borderless selected filters.
+field, and borderless selected filters. Filter styles are scoped to the parent
+`.consonant-Wrapper--c2` class; no C2 modifier is added to the filter panel itself.
 The count follows `collection.showTotalResults` and `collection.i18n.totalResultsText`;
 title and clear-button labels remain authored under `filterPanel.i18n.leftPanel`,
 with optional `c2Header` falling back to the existing `header`.

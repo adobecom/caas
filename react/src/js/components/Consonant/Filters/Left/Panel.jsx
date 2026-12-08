@@ -169,7 +169,6 @@ const LeftFilterPanel = forwardRef(({
     const filtersClass = classNames({
         'consonant-LeftFilters': true,
         'consonant-LeftFilters is-opened': showMobileFilters,
-        'consonant-LeftFilters--c2': useC2Filters,
     });
 
     /**

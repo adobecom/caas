@@ -40,7 +40,7 @@ describe('Consonant/Left/Panel', () => {
         renderC2FilterPanel();
         const panel = screen.getByTestId('consonant-LeftFilters');
 
-        expect(panel).toHaveClass('consonant-LeftFilters--c2');
+        expect(panel).not.toHaveClass('consonant-LeftFilters--c2');
         expect(panel.querySelector('.consonant-LeftFilters-icon')).toBeInTheDocument();
         expect(screen.getByTestId('consonant-LeftFilters-results')).toBeInTheDocument();
     });
