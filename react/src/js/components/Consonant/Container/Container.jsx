@@ -1774,14 +1774,18 @@ const Container = (props) => {
     const filterStr = selectedFiltersItemsQty ? filterNames : 'No Filters';
     const searchQueryStr = searchQuery || 'None';
     const collectionAnalytics = `${collectionStr}Card Collection | Filters: ${filterStr}| Search Query: ${searchQueryStr}`;
+    const useC2Caas = document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on'
+        || new URLSearchParams(globalThis.location.search).get('c') !== 'c2';
+
     /**
      * Class name for the consonant wrapper:
      * whether consonant wrapper contains left filter;
+     * whether consonant2 CaaS is enabled;
      * @type {String}
      */
     const wrapperClass = classNames({
         'consonant-Wrapper': true,
-        'consonant-Wrapper--c2': new URLSearchParams(globalThis.location.search).get('c') === 'c2',
+        'consonant-Wrapper--c2': useC2Caas,
         'consonant-Wrapper--32MarginContainer': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_100_VW_32_MARGIN,
         'consonant-Wrapper--83PercentContainier': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_83_VW,
         'consonant-Wrapper--1200MaxWidth': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_1200_PX,
@@ -1880,7 +1884,8 @@ const Container = (props) => {
                                         autofocus={false}
                                         onSearch={handleSearchInputChange} />
                                 }
-                                ref={filterItemRef} />
+                                ref={filterItemRef} 
+                                useC2Caas={useC2Caas} />
                         </div>
                         }
                         <div className={`consonant-Wrapper-collection${isLoading ? ' is-loading' : ''} ${carouselClass}`}>
@@ -1958,7 +1963,8 @@ const Container = (props) => {
                                     forwardedRef={scrollElementRef}
                                     onCardBookmark={handleCardBookmarking}
                                     isAriaLiveActive={isGridAreaLive}
-                                    renderOverlay={renderOverlay} />
+                                    renderOverlay={renderOverlay} 
+                                    useC2Caas={useC2Caas} />
                                 {displayLoadMore &&
                                 <LoadMore
                                     onClick={onLoadMoreClick}

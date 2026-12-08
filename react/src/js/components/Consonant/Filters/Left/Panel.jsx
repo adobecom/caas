@@ -41,6 +41,7 @@ const leftFilterPanelType = {
     onClearFilterItems: func.isRequired,
     onSelectedFilterClick: func.isRequired,
     onMobileFiltersToggleClick: func.isRequired,
+    useC2Caas: bool,
 };
 
 const defaultProps = {
@@ -49,6 +50,7 @@ const defaultProps = {
     selectedFiltersQty: 0,
     showMobileFilters: false,
     windowWidth: window.innerWidth,
+    useC2Caas: false,
 };
 
 /**
@@ -90,6 +92,7 @@ const LeftFilterPanel = forwardRef(({
     searchComponent,
     bookmarkComponent,
     windowWidth,
+    useC2Caas,
 }, ref) => {
     const getConfig = useConfig();
 
@@ -131,8 +134,10 @@ const LeftFilterPanel = forwardRef(({
      * Whether the current viewport width fits desktops/laptops
      * @type {Boolean}
      */
+    console.log("*********** Filters > left > Panel:", useC2Caas);
     const DESKTOP_SCREEN_SIZE = windowWidth >= DESKTOP_MIN_WIDTH;
-    const useC2Filters = DESKTOP_SCREEN_SIZE && new URLSearchParams(globalThis.location.search).get('c') === 'c2';
+    const useC2Filters = DESKTOP_SCREEN_SIZE 
+        && (useC2Caas || new URLSearchParams(globalThis.location.search).get('c') === 'c2');
 
     /**
      * Whether the current viewport width fits tablets or mobile devices
@@ -166,7 +171,7 @@ const LeftFilterPanel = forwardRef(({
     const filtersClass = classNames({
         'consonant-LeftFilters': true,
         'consonant-LeftFilters is-opened': showMobileFilters,
-        'consonant-LeftFilters--c2': useC2Filters,
+        'consonant-LeftFilters--c2': useC2Caas,
     });
 
     /**
