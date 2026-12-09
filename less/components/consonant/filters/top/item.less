@@ -190,6 +190,10 @@
             }
         }
 
+        input[type = checkbox]:not(:checked) + &-itemCheckmark {
+            border-color: @consonantDarkGrey200;
+        }
+
         &-itemCheckmark {
             position: relative;
             display: block;
@@ -528,7 +532,7 @@
         }
 
         &-item--category.is-opened &-itemLabel--category:after {
-            border-color: @consonantLightGrey800;
+            border-color: @consonantDarkGrey200;
             transform: rotate(135deg);
         }
 
