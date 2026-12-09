@@ -1,5 +1,7 @@
 
 
+## [0.69.44](https://github.com/adobecom/caas/compare/0.69.43...0.69.44) (2026-12-09)
+
 ## [0.69.43](https://github.com/adobecom/caas/compare/0.69.42...0.69.43) (2026-12-07)
 
 
