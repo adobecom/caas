@@ -47,7 +47,7 @@ const Items = (props) => {
                         <Fragment key={item.id}>
                             <li
                                 data-testid="consonant-LeftFilter-category"
-                                className={`consonant-LeftFilter-itemsItem consonant-LeftFilter-itemsItem--category ${item.opened ? 'is-opened' : ''}`}>
+                                className={`consonant-LeftFilter-itemsItem consonant-LeftFilter-itemsItem--category ${item.opened ? 'is-opened' : ''} ${item.selected ? 'filter-selected' : ''}`}>    
                                 <label
                                     htmlFor={item.id}
                                     className="consonant-LeftFilter-itemsItemLabel consonant-LeftFilter-itemsItemLabel--category">
@@ -81,7 +81,7 @@ const Items = (props) => {
                                         key={nestedItem.id}
                                         data-testid="consonant-LeftFilter-itemsItem"
                                         daa-ll={nestedItem.label}
-                                        className="consonant-LeftFilter-itemsItem consonant-LeftFilter-itemsItem--nested">
+                                        className={`consonant-LeftFilter-itemsItem consonant-LeftFilter-itemsItem--nested ${nestedItem.selected ? 'filter-selected' : ''}`}>
                                         <label
                                             htmlFor={nestedItem.id}
                                             className="consonant-LeftFilter-itemsItemLabel">
@@ -114,7 +114,7 @@ const Items = (props) => {
                         key={item.id}
                         data-testid="consonant-LeftFilter-itemsItem"
                         daa-ll={item.label}
-                        className="consonant-LeftFilter-itemsItem">
+                        className={`consonant-LeftFilter-itemsItem ${item.selected ? 'filter-selected' : ''}`}>    
                         <label
                             htmlFor={item.id}
                             className="consonant-LeftFilter-itemsItemLabel">

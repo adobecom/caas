@@ -74,7 +74,7 @@ const Items = (props) => {
                         <Fragment key={item.id}>
                             <li
                                 data-testid="consonant-TopFilter-item"
-                                className={`consonant-TopFilter-item consonant-TopFilter-item--category ${item.opened ? 'is-opened' : ''}`}>
+                                className={`consonant-TopFilter-item consonant-TopFilter-item--category ${item.opened ? 'is-opened' : ''} ${item.selected ? 'filter-selected' : ''}`}>
                                 <label
                                     htmlFor={item.id}
                                     className="consonant-TopFilter-itemLabel consonant-TopFilter-itemLabel--category"
@@ -111,7 +111,7 @@ const Items = (props) => {
                                         key={nestedItem.id}
                                         data-testid="consonant-TopFilter-item"
                                         daa-ll={nestedItem.label}
-                                        className="consonant-TopFilter-item consonant-TopFilter-item--nested">
+                                        className={`consonant-TopFilter-item consonant-TopFilter-item--nested ${nestedItem.selected ? 'filter-selected' : ''}`}>
                                         <label
                                             htmlFor={nestedItem.id}
                                             className="consonant-TopFilter-itemLabel"
@@ -152,7 +152,7 @@ const Items = (props) => {
                             key={item.id}
                             data-testid="consonant-TopFilter-item"
                             daa-ll={item.label}
-                            className="consonant-TopFilter-item">
+                            className={`consonant-TopFilter-item ${item.selected ? 'filter-selected' : ''}`}>
                             {/* eslint-disable-next-line max-len */}
                             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-noninteractive-element-interactions */}
                             <label
