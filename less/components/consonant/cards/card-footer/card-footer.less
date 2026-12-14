@@ -35,6 +35,10 @@
             justify-content: space-between;
             align-items: stretch;
             height: @consonant-CardFooter-height;
+
+            .consonant-CardsGrid--c2 & {
+                flex-direction: row-reverse;
+            }
         }
 
         &-cell {
@@ -67,6 +71,10 @@
 
             &--right {
                 justify-content: flex-end;
+
+                .consonant-CardsGrid--c2 & {
+                    justify-content: flex-start;
+                }
             }
 
             & > *:nth-of-type(n + 11) {

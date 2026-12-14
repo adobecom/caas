@@ -141,7 +141,7 @@ const Grid = (props) => {
         },
         onDemand: {
             description: getConfig('collection', 'banner.onDemand.description'),
-            backgroundColor: '#2D9D78',
+            backgroundColor: `${useC2Caas ? '#FFFFFF' : '#2D9D78'}`,
             fontColor: '#000000',
             icon: '',
         },
@@ -266,7 +266,7 @@ const Grid = (props) => {
                                 {...card}
                                 bannerMap={bannerMap}
                                 onClick={onCardBookmark}
-                                dateFormat={dateFormat}
+                                dateFormat={useC2Caas ? dateFormat.replace('|', '\n').replace('{timeZone}', '').trim() : dateFormat}
                                 locale={locale}
                                 renderBorder={renderCardsBorders}
                                 renderDivider={renderFooterDivider}

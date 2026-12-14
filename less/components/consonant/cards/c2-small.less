@@ -1,0 +1,155 @@
+.consonant-CardsGrid {
+    .consonant-Card.c2-small {
+        .card-hover;
+
+        border-radius: 16px;
+
+        .consonant-Card-header {
+            position: relative;
+            margin-bottom: 20px;
+            width: 48px;
+            height: 48px;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-radius: 8px;
+            overflow: hidden;
+            top: 16px;
+            left: 16px;
+
+            .consonant-Card-banner {
+                display: none; // (((((((((((((( Hide banner for now )))))))))))))))
+                position: absolute;
+                // display: flex;
+                justify-content: flex-start;
+                max-width: 56%;
+                max-height: 70%;
+                top: 24px;
+                right: 0;
+                padding: 8px 13px;
+
+                .font(0.75rem, 1.0625rem, 700, @consonantBaseColor);
+
+                letter-spacing: 0.72px;
+                text-transform: uppercase;
+                border-top-left-radius: 4px;
+                border-bottom-left-radius: 4px;
+                z-index: 1;
+                background-color: @consonantBlue600;
+                user-select: none;
+                overflow-y: auto;
+
+                &IconWrapper {
+                    margin-right: 4px;
+
+                    img {
+                        width: 8px;
+                        height: 8px;
+                    }
+                }
+            }
+
+            .consonant-Card-badge {
+                display: none; // (((((((((((((( Hide for now )))))))))))))))
+                position: absolute;
+                // display: block;
+                max-width: 36%;
+                max-height: 50%;
+                top: 24px;
+                left: 24px;
+                padding: 4px 11px;
+
+                .font(0.75rem, 1rem, 400, @consonantGray700);
+
+                border: 1px solid @consonantGray600;
+                border-radius: 4px;
+                background-color: @consonantBaseColor;
+                overflow-y: auto;
+                z-index: 1;
+            }
+
+            .consonant-Card-logo {
+                display: none; // (((((((((((((( Hide for now )))))))))))))))
+                position: absolute;
+                // display: block;
+                bottom: 16px;
+                left: 0;
+                padding: 7px 24px;
+                border: 1px solid transparent;
+                border-top-right-radius: 4px;
+                border-bottom-right-radius: 4px;
+                background-color: @consonantWhite;
+                z-index: 1;
+
+                .no-font;
+
+                img {
+                    width: auto;
+                    height: auto;
+                    max-width: @consonantCardLogoImgMaxWidth;
+                    max-height: @consonant-cardLogoImgMaxHeight;
+                    object-fit: contain;
+                    user-select: none;
+                }
+            }
+        }
+
+        .consonant-Card-label {
+            display: block;
+            max-width: 100%;
+            margin-bottom: 4px;
+
+            .font(@color: @consonantGray800);
+
+            text-decoration: none;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+
+            &.product-info {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                margin-bottom: 10px;
+
+                .product-info-icon {
+                    width: 32px;
+                    height: 32px;
+                    margin-right: 2px;
+                }
+
+                .product-info-title {
+                    font-size: 16px;
+                    font-weight: 800;
+                    color: @consonantGray800;
+                }
+            }
+        }
+
+        .consonant-Card-content {
+            padding: 16px;
+        }
+
+        .consonant-LinkInfobit {
+            color: #000;
+            text-decoration: none;
+
+            &:first-child {
+                margin-left: 0;
+            }
+
+            &:after {
+                // content: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none"%3E%3Cpath d="M4 2l4 4-4 4" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E');
+                content: '\203A';
+                display: inline-block;
+                padding-left: 8px;
+                font-size: 1.75rem;
+                font-weight: 300;
+                vertical-align: -2px;
+            }
+        }
+
+        .consonant-CardFooter {
+            padding-top: 0;
+        }
+    }
+}

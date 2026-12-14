@@ -37,7 +37,12 @@ const DateInterval = ({
             title={prettyDateInterval}
             data-testid="consonant-DateIntervalInfobit"
             className="consonant-DateIntervalInfobit">
-            {prettyDateInterval}
+            {prettyDateInterval.split('\n').map((line, index) => (
+                <React.Fragment key={index}>
+                    {index > 0 && <br />}
+                    {line}
+                </React.Fragment>
+            ))}
         </span>
     );
 };

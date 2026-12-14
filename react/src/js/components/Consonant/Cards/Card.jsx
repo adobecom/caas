@@ -49,6 +49,8 @@ import BlogCard from './BlogCard';
 import HorizontalCard from './HorizontalCard';
 import ButtonCard from './ButtonCard';
 import FlexCard from './FlexCard';
+import C2BaseCard from './C2BaseCard';
+import C2SmallCard from './C2SmallCard';
 
 const CARD_STYLES = {
     'one-half': OneHalf,
@@ -66,6 +68,8 @@ const CARD_STYLES = {
     'horizontal-card': HorizontalCard,
     'button-card': ButtonCard,
     'flex-card': FlexCard,
+    'c2-base-card': C2BaseCard,
+    'c2-small-card': C2SmallCard,
 };
 
 const CardType = {

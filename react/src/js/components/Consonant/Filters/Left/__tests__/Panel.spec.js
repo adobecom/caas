@@ -98,10 +98,12 @@ describe('Consonant/Left/Panel', () => {
         expect(screen.getByRole('heading', { name: 'Filtrar' })).toBeInTheDocument();
     });
 
-    test('should omit desktop results when disabled', () => {
+    test('should show desktop results for C2 even when disabled in config', () => {
         renderC2FilterPanel({}, { collection: { showTotalResults: false } });
 
-        expect(screen.queryByTestId('consonant-LeftFilters-results')).not.toBeInTheDocument();
+        expect(
+            screen.getByTestId('consonant-LeftFilters-results'),
+        ).toBeInTheDocument();
     });
 
     test('should keep the results count in the footer on mobile', () => {

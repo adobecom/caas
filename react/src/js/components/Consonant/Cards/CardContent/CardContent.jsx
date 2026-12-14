@@ -13,6 +13,8 @@ import { productInfoType } from '../../types/card';
 const CardContent = ({
     showLabel,
     detailText,
+    showLogo,
+    logoSrc,
     productInfo,
     productIconOnly,
     showIconAlt,
@@ -54,6 +56,11 @@ const CardContent = ({
             className="consonant-Card-label">
             {iconAlt}
         </span>
+        }
+        {showLogo && logoSrc &&
+        <div>
+            <img className="consonant-Card-logo" src={logoSrc} alt="" />
+        </div>
         }
         { (showTitle && isTitleOnly && highlightedTitle) &&
             <p
