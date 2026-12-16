@@ -6,7 +6,7 @@
  * - Description
  */
 import React from 'react';
-import { string, bool, func, number, node, shape } from 'prop-types';
+import { string, bool, func, number, node, shape, oneOfType, oneOf } from 'prop-types';
 import { removeMarkDown } from '../../Helpers/general';
 import { productInfoType } from '../../types/card';
 
@@ -124,6 +124,9 @@ const CardContent = ({
 
 CardContent.propTypes = {
     showLabel: bool,
+    showLogo: bool,
+    logoSrc: string,
+    cardIcon: oneOfType([string, oneOf([false])]),
     detailText: string,
     showIconAlt: bool,
     iconAlt: string,
@@ -143,6 +146,9 @@ CardContent.propTypes = {
 
 CardContent.defaultProps = {
     showLabel: false,
+    showLogo: false,
+    logoSrc: '',
+    cardIcon: '',
     detailText: '',
     showIconAlt: false,
     iconAlt: '',
