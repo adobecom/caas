@@ -133,8 +133,8 @@ export class ConsonantCardCollecton {
         const variant = review.get('caas_c2_review');
         const collection = _qaCfg.collection;
         if (window.location.hostname === 'business.adobe.com'
-            && window.location.pathname === '/resources/main.html'
-            && review.get('caasver') === '0.69.36-c2-review.pr737.1'
+            && ['/resources/main', '/resources/main.html'].includes(window.location.pathname)
+            && review.get('caasver') === '0.69.36-c2-review.pr737.2'
             && review.get('v') === 'c2'
             && ['base', 'small'].includes(variant)
             && collection && ['1:2', 'one-half'].includes(collection.cardStyle)) {
