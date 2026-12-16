@@ -32,8 +32,6 @@ npm run start
 
 ### C2 collection style opt-in
 
-See the [C2 style comparison and shared variables](docs/C2_STYLE_REVIEW.md).
-
 Collections retain their existing appearance by default. C2 is resolved before
 the first render in this order:
 
@@ -69,7 +67,7 @@ the result count. Mobile and disabled-panel result counts are preserved.
 The demo pages use "Filters" and "Clear" labels only when opted in.
 The C2 desktop filter panel is 252px wide, with a 16px gap to the collection.
 Mobile filter controls are unchanged.
-C2 card grids use an 8px gap at every viewport width, regardless of the authored
+C2 card grids use a 12px gap at every viewport width, regardless of the authored
 gutter class. Without the opt-in, the authored gutter spacing is preserved.
 
 ## Contributing
