@@ -8,6 +8,10 @@
 @consonant-680px-up: %(~"only screen and (min-width: %s)", @consonant680PxWidth);
 @consonant-600px-up: %(~"only screen and (min-width: %s)", @consonant600PxWidth);
 
+// C2 left filters switch to the desktop layout before the rest of the page.
+@c2-sidebar-up: %(~"only screen and (min-width: %s)", @c2-sidebar-min-width);
+@c2-sidebar-tablet: %(~"only screen and (min-width: %s) and (max-width: %s)", @c2-sidebar-min-width, @consonant1199PxWidth);
+
 /* Browser type related */
 @consonant-IE11-only: ~"all and (-ms-high-contrast: none), (-ms-high-contrast: active)";
 

@@ -75,7 +75,7 @@
             background-image: url(@consonant-Bookmarks-isSelected-ico-data);
         }
 
-        @media @consonant-desktop-up {
+        .inline-bookmarks() {
             position: relative;
             display: flex;
             margin-top: -1px;
@@ -112,6 +112,16 @@
 
             &-title:hover {
                 color: @consonantDarkGrey300;
+            }
+        }
+
+        @media @consonant-desktop-up {
+            .inline-bookmarks();
+        }
+
+        @media @c2-sidebar-tablet {
+            .consonant-Wrapper--c2.consonant-Wrapper--withLeftFilter & {
+                .inline-bookmarks();
             }
         }
     }

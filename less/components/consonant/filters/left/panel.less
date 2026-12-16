@@ -215,7 +215,7 @@
 
         /* End related to chosen filters */
 
-        @media @consonant-desktop-up {
+        .inline-panel() {
             width: @consonant-filters-1200-break-width;
             max-width: @consonant-filters-1200-break-width;
             margin-right: 32px;
@@ -274,7 +274,19 @@
             &-chosenFilters {
                 display: flex;
             }
+        }
 
+        @media @consonant-desktop-up {
+            .inline-panel();
+        }
+
+        @media @c2-sidebar-tablet {
+            .consonant-Wrapper--c2 & {
+                .inline-panel();
+            }
+        }
+
+        @media @c2-sidebar-up {
             .consonant-Wrapper--c2 & {
                 width: @c2-sidebar-width;
                 max-width: @c2-sidebar-width;

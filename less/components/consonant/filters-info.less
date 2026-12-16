@@ -130,7 +130,7 @@
             margin-left: auto;
         }
 
-        @media @consonant-desktop-up {
+        .inline-info() {
             flex-wrap: nowrap;
             align-items: stretch;
             margin-left: auto;
@@ -160,7 +160,7 @@
                 }
             }
 
-            &-search + &-wrapper:last-child {
+            &-search + .consonant-FiltersInfo-wrapper:last-child {
                 padding-right: 0;
 
                 &:after {
@@ -176,6 +176,16 @@
             &-btn,
             &-search {
                 .hide-all;
+            }
+        }
+
+        @media @consonant-desktop-up {
+            .inline-info();
+        }
+
+        @media @c2-sidebar-tablet {
+            .consonant-Wrapper--c2.consonant-Wrapper--withLeftFilter & {
+                .inline-info();
             }
         }
 

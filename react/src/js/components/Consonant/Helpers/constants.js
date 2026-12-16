@@ -3,6 +3,8 @@
  * @type {Number}
  */
 export const DESKTOP_MIN_WIDTH = 1200;
+// Keep in sync with @c2-sidebar-min-width in c2-tokens.less.
+export const C2_SIDEBAR_MIN_WIDTH = 1024;
 
 export const CAAS_ENDPOINT_MAP = {
     smoketest: {
