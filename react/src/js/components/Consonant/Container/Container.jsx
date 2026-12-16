@@ -339,10 +339,7 @@ const Container = (props) => {
         && (filterPanelType === FILTER_PANEL.LEFT || (filterPanelType === FILTER_PANEL.TOP
             && !!mobileLabels?.group?.totalResultsText && !!mobileLabels?.panel?.totalResultsText));
     const [mobileLayout, setMobileLayout] = useState(windowWidth < DESKTOP_MIN_WIDTH);
-    const useSharedPanel = shareMobileFilters && mobileLayout;
-    const isLeftFilterPanel = filterPanelType === FILTER_PANEL.LEFT || useSharedPanel;
-    const isTopFilterPanel = filterPanelType === FILTER_PANEL.TOP && !useSharedPanel;
-    const displayLeftFilterPanel = filterPanelEnabled && isLeftFilterPanel;
+    const effectivePanelType = shareMobileFilters && mobileLayout ? FILTER_PANEL.LEFT : filterPanelType;
 
     /**
      * @typedef {Boolean} ShowMobileFiltersState — Can either be true or false
@@ -719,7 +716,7 @@ const Container = (props) => {
                             // If this is the category being clicked
                             if (item.id === itemId) {
                                 // The mobile panel uses the same category controls as the sidebar.
-                                if (isLeftFilterPanel) {
+                                if (effectivePanelType === FILTER_PANEL.LEFT) {
                                     // If expanded: clear everything and deselect
                                     if (item.opened) {
                                         return {
@@ -1648,6 +1645,12 @@ const Container = (props) => {
     const displayPaginator = displayPagination && paginationType === 'paginator';
 
     /**
+     * Conditions to display the Left Filter Panel Component
+     * @type {Boolean}
+     */
+    const displayLeftFilterPanel = filterPanelEnabled && effectivePanelType === FILTER_PANEL.LEFT;
+
+    /**
      * Whether at lease one card was returned by Card Filterer
      * @type {Boolean}
      */
@@ -1665,6 +1668,18 @@ const Container = (props) => {
      * @type {Number} - Location of Sort Popup in Top Filter Panel View
      */
     const paginatorCount = DESKTOP_SCREEN_SIZE ? PAGINATION_COUNT.DESKTOP : PAGINATION_COUNT.MOBILE;
+
+    /**
+     * Whether we are using the top filter panel or not
+     * @type {Boolean}
+     */
+    const isTopFilterPanel = effectivePanelType === FILTER_PANEL.TOP;
+
+    /**
+     * Whether we are using the top filter panel or not
+     * @type {Boolean}
+     */
+    const isLeftFilterPanel = effectivePanelType === FILTER_PANEL.LEFT;
 
     /**
      * Ui options that cause grid to rerender necessitate the aria attribute being set
