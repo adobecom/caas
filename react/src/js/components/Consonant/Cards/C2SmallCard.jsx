@@ -10,8 +10,8 @@ import { useConfig } from '../Helpers/hooks';
 const C2SmallCard = () => {
     const {
         id, country, reference, lh, cardClassName,
-        optimizedImage, altText, flexCardOptions,
-        hasBanner, disableBanners,
+        optimizedImage, altText, c2SmallCardOptions,
+        hasBanner, disableBanners, cardIcon,
         bannerBackgroundColor, bannerFontColor, bannerIcon, bannerDescription,
         badgeText, fromDexter, showCardBadges,
         videoURL, videoURLToUse, gateVideo, useCenterVideoPlay,
@@ -27,15 +27,13 @@ const C2SmallCard = () => {
         renderOverlay, hideCTA,
     } = useCardData();
 
-    const imageOption = flexCardOptions?.imageOption || '';
-    const textAlign = flexCardOptions?.textAlign || 'text-left';
-    let showDetails = !(flexCardOptions?.hideDetails === true);
-    const showTitle = !(flexCardOptions?.hideTitle === true);
-    const showDescription = !(flexCardOptions?.hideDescription === true);
-    const textSize = flexCardOptions?.textSize || '';
-    const textSizeClass = textSize === 'text-large' ? 'text-large' : '';
-    const showDateOnFooter = flexCardOptions?.showDateOnFooter === true;
-    const showFooter = !hideCTA || showDateOnFooter || endDate;
+    const showImage = !c2SmallCardOptions?.hideImage;
+    let showDetails = !c2SmallCardOptions?.hideDetailsText;
+    const showTitle = !c2SmallCardOptions?.hideTitle;
+    const showIcon = !c2SmallCardOptions?.hideIcon;
+    const showLogo = !c2SmallCardOptions?.hideLogo;
+    const showDescription = !c2SmallCardOptions?.hideDescription;
+    const showFooter = !c2SmallCardOptions?.hideCTAs;
 
     const getConfig = useConfig();
     const detailsTextOption = getConfig('collection', 'detailsTextOption');
@@ -54,6 +52,7 @@ const C2SmallCard = () => {
                 tagImage: productData.tagImage,
                 title: productData.title
             };
+            console.log('productInfo:', productInfo);
         } else {
             showDetails = false;
         }
@@ -62,14 +61,13 @@ const C2SmallCard = () => {
     return (
         <li
             daa-lh={lh}
-            className={`c2-small ${cardClassName} ${imageOption} ${textAlign} ${textSizeClass}`}
+            className={`c2-small ${cardClassName}`}
             data-testid="consonant-Card"
             id={id}
             {...(country && { 'data-country': country })}
             {...(reference && { 'data-card-url': reference })}>
-            {imageOption !== 'hidden' && <CardHeader
+            {showImage && <CardHeader
                 image={optimizedImage}
-                imageOption={imageOption}
                 altText={altText}
                 isIcon={false}
                 showBanner={hasBanner && !disableBanners}
@@ -109,8 +107,12 @@ const C2SmallCard = () => {
                     headingLevel={headingLevel}
                     parseMarkDown={parseMarkDown}
                     showText
-                    highlightedDescription={highlightedDescription}
-                    description={showDescription ? description : ''} />
+                    highlightedDescription={highlightedDescription} 
+                    showIcon={showIcon}
+                    showLogo={showLogo}
+                    logoSrc={logoSrc}
+                    description={showDescription ? description : ''}
+                    cardIcon={showIcon && cardIcon} />
                 {showFooter &&
                 footer.map(footerItem => (
                     <CardFooter
@@ -131,8 +133,7 @@ const C2SmallCard = () => {
                         renderOverlay={renderOverlay}
                         hideCTA={hideCTA}
                         isBlog={false}
-                        isFlexCard
-                        showDateOnFooter={showDateOnFooter} />
+                        isFlexCard={false} />
                 ))}
             </div>
             {(renderOverlay) &&

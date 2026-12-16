@@ -226,6 +226,7 @@ const Card = (props) => {
     const editorialOpenVariant = getConfig('collection', 'editorialOpenVariant') || false;
     const useRoundedCorners = getConfig('collection', 'useRoundedCorners') || false;
     const flexCardOptions = getConfig('collection', 'flexCard');
+    const c2SmallCardOptions = getConfig('collection', 'c2SmallCard');
 
     const cardClassName = classNames({
         'consonant-Card': true,
@@ -251,7 +252,8 @@ const Card = (props) => {
         detailText = staticDate.toLocaleDateString();
     } else if (detailsTextOption === 'hidden') {
         detailText = '';
-    } else if (detailsTextOption?.startsWith('product') && cardStyle !== 'flex-card') {
+    } else if (detailsTextOption?.startsWith('product')
+        && !['flex-card', 'c2-small-card'].includes(cardStyle)) {
         detailText = '';
     }
 
@@ -461,6 +463,7 @@ const Card = (props) => {
         altText,
         cta2Text,
         flexCardOptions,
+        c2SmallCardOptions,
         hasBanner,
         disableBanners,
         bannerBackgroundColor: bannerBackgroundColorToUse,

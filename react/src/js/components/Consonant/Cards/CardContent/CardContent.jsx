@@ -29,6 +29,7 @@ const CardContent = ({
     highlightedDescription,
     description,
     showTitle,
+    cardIcon,
 }) => (
     <>
         {showLabel && detailText &&
@@ -68,6 +69,11 @@ const CardContent = ({
                 className="consonant-Card-title">
                 {highlightedTitle}
             </p>
+        }
+        { cardIcon && 
+            <div className="consonant-Card-icon">
+                <img src={cardIcon} alt="" />
+            </div>
         }
         { (showTitle && isTitleOnly && !highlightedTitle) &&
             <p

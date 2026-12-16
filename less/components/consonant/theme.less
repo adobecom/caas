@@ -13,6 +13,12 @@
 
 /* Default theme colors */
 
+/* Consonant 2 black */
+
+@consonantBlack: #131313;
+
+/* end consonant 2 */
+
 @consonantBaseColor: #fff;
 
 /* Gray */
@@ -552,6 +558,49 @@
                         &:focus:after {
                             border-color: @consonantBlue600;
                         }
+                    }
+                }
+            }
+
+            &-Card.c2-base,
+            &-Card.c2-small {
+                border-color: @consonantGray300;
+                background-color: @consonantBaseColor;
+
+                .consonant-Card {
+                    &-inner {
+                        background-color: @consonantBaseColor;
+                    }
+
+                    &-header {
+                        background-color: @consonantGray300;
+                    }
+
+                    &-label {
+                        color: @consonantGray800;
+                    }
+
+                    &-title {
+                        color: @consonantGray900;
+                    }
+
+                    &-text {
+                        color: @consonantGray700;
+                    }
+
+                    &-banner {
+                        color: @consonantBaseColor;
+                        background-color: @consonantBlue600;
+                    }
+
+                    &-badge {
+                        color: @consonantGray700;
+                        border-color: @consonantGray600;
+                        background-color: @consonantBaseColor;
+                    }
+
+                    .consonant-LinkInfobit {
+                        color: @consonantBaseColor;
                     }
                 }
             }

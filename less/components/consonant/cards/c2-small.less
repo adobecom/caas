@@ -11,6 +11,7 @@
             height: 48px;
             background-repeat: no-repeat;
             background-size: cover;
+            background-position: center;
             border-radius: 8px;
             overflow: hidden;
             top: 16px;
@@ -66,31 +67,6 @@
                 overflow-y: auto;
                 z-index: 1;
             }
-
-            .consonant-Card-logo {
-                display: none; // (((((((((((((( Hide for now )))))))))))))))
-                position: absolute;
-                // display: block;
-                bottom: 16px;
-                left: 0;
-                padding: 7px 24px;
-                border: 1px solid transparent;
-                border-top-right-radius: 4px;
-                border-bottom-right-radius: 4px;
-                background-color: @consonantWhite;
-                z-index: 1;
-
-                .no-font;
-
-                img {
-                    width: auto;
-                    height: auto;
-                    max-width: @consonantCardLogoImgMaxWidth;
-                    max-height: @consonant-cardLogoImgMaxHeight;
-                    object-fit: contain;
-                    user-select: none;
-                }
-            }
         }
 
         .consonant-Card-label {
@@ -127,11 +103,22 @@
 
         .consonant-Card-content {
             padding: 16px;
+
+            .consonant-Card-logo {
+                max-height: 40px;
+                max-width: 96px;
+                margin: 8px 0;
+            }
+        }
+
+        .consonant-Card-icon img {
+            height: 40px;
         }
 
         .consonant-LinkInfobit {
-            color: #000;
+            color: @consonantBaseColor;
             text-decoration: none;
+            font-size: 0.8235rem;
 
             &:first-child {
                 margin-left: 0;
@@ -142,14 +129,18 @@
                 content: '\203A';
                 display: inline-block;
                 padding-left: 8px;
-                font-size: 1.75rem;
+                font-size: 1.5rem;
                 font-weight: 300;
-                vertical-align: -2px;
+                vertical-align: -3px;
             }
         }
 
         .consonant-CardFooter {
             padding-top: 0;
+
+            .consonant-CardFooter-cell--left {
+                justify-content: end;
+            }
         }
     }
 }
