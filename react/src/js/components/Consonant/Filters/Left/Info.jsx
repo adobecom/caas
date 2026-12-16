@@ -9,7 +9,6 @@ import {
     func,
 } from 'prop-types';
 
-import { C2_SIDEBAR_MIN_WIDTH, DESKTOP_MIN_WIDTH } from '../../Helpers/constants';
 import { useConfig } from '../../Helpers/hooks';
 import { sortOptionType } from '../../types/config';
 import { Info as MobileInfo } from './Mobile-Only/Info';
@@ -95,10 +94,16 @@ const Info = forwardRef((props, ref) => {
     const totalResultsHtml = RenderTotalResults(showTotalResultsText, cardsQty);
 
     /**
+     * Minimal viewport width to fit desktops/laptops
+     * @type {Number}
+     */
+    const DESKTOP_MIN_WIDTH = 1200;
+
+    /**
      * Whether the current viewport width fits tablets or mobile devices
      * @type {Boolean}
      */
-    const NOT_DESKTOP_SCREEN_SIZE = windowWidth < (useC2Caas && enabled ? C2_SIDEBAR_MIN_WIDTH : DESKTOP_MIN_WIDTH);
+    const NOT_DESKTOP_SCREEN_SIZE = windowWidth < DESKTOP_MIN_WIDTH;
 
     /**
      * Whether the sort dropdown should be displayed

@@ -103,7 +103,7 @@ describe('Consonant/Container/Left Filter', () => {
         expect(wrapper.classList.contains('consonant-Wrapper--c2')).toBe(useC2);
         expect(screen.getByTestId('consonant-CardsGrid').classList.contains('consonant-CardsGrid--c2')).toBe(useC2);
 
-        const useC2Desktop = useC2 && width >= 1024;
+        const useC2Desktop = useC2 && width >= 1200;
         expect(panel).not.toHaveClass('consonant-LeftFilters--c2');
         if (useC2Desktop) {
             expect(screen.getByTestId('consonant-LeftFilters-results')).toBeInTheDocument();
@@ -112,30 +112,6 @@ describe('Consonant/Container/Left Filter', () => {
             expect(screen.queryByTestId('consonant-LeftFilters-results')).not.toBeInTheDocument();
             expect(screen.getByTestId('consonant-FiltersInfo-results')).toBeInTheDocument();
         }
-    });
-
-    test('C2 closes the dialog on resize and restores the filter button below 1024px', async () => {
-        window.innerWidth = 1023;
-        const props = {
-            ...config,
-            style: 'consonant-2',
-            filterPanel: { ...config.filterPanel, enabled: true, type: 'left' },
-        };
-        await act(async () => render(<Container config={props} />));
-        const panel = screen.getByTestId('consonant-LeftFilters');
-        fireEvent.click(screen.getByTestId('consonant-FiltersInfo-btn'));
-        expect(panel).toHaveClass('is-opened');
-
-        window.innerWidth = 1024;
-        fireEvent(window, new Event('resize'));
-        expect(panel).not.toHaveClass('is-opened');
-        expect(screen.queryByTestId('consonant-FiltersInfo-btn')).toBeNull();
-        expect(screen.getByTestId('consonant-LeftFilters-results')).toBeInTheDocument();
-
-        window.innerWidth = 1023;
-        fireEvent(window, new Event('resize'));
-        expect(screen.getByTestId('consonant-FiltersInfo-btn')).toBeInTheDocument();
-        expect(panel).not.toHaveClass('is-opened');
     });
 
     test('uses only top-level style and keeps the opt-in scoped to its own collection', async () => {

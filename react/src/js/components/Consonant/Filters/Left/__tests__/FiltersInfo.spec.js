@@ -22,17 +22,6 @@ describe('Consonant/Filters/Left/Filters Info', () => {
         window.history.replaceState({}, '', originalUrl);
     });
 
-    test.each([
-        [true, 1023, true],
-        [true, 1024, false],
-        [false, 1024, true],
-        [false, 1199, true],
-        [false, 1200, false],
-    ])('C2=%s at %ipx uses mobile controls=%s', (useC2Caas, windowWidth, mobile) => {
-        renderFiltersInfo({ useC2Caas, windowWidth, enabled: true, filtersQty: 1 });
-        expect(Boolean(screen.queryByTestId('consonant-FiltersInfo-btnWrapper'))).toBe(mobile);
-    });
-
     test.each(['', '?v=c2'])('should retain the legacy results count without the C2 prop for URL "%s"', (query) => {
         window.history.replaceState({}, '', `/${query}`);
         renderFiltersInfo({ cardsQty: 25 });

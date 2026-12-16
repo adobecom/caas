@@ -76,16 +76,13 @@
                 gap: 32px;
             }
 
+            &--withLeftFilter&--c2 &-inner {
+                grid-template-columns: @c2-sidebar-width auto;
+                gap: @c2-sidebar-gap;
+            }
+
             &-collection {
                 overflow: visible;
-            }
-        }
-
-        @media @c2-sidebar-up {
-            &--withLeftFilter&--c2 &-inner {
-                display: grid;
-                grid-template-columns: @c2-sidebar-width minmax(0, 1fr);
-                gap: @c2-sidebar-gap;
             }
         }
 

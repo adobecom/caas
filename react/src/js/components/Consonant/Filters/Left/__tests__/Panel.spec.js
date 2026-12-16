@@ -23,17 +23,6 @@ describe('Consonant/Left/Panel', () => {
         window.history.replaceState({}, '', originalUrl);
     });
 
-    test.each([
-        [true, 1023, true],
-        [true, 1024, false],
-        [false, 1024, true],
-        [false, 1199, true],
-        [false, 1200, false],
-    ])('C2=%s at %ipx uses mobile controls=%s', (useC2Caas, windowWidth, mobile) => {
-        renderFilterPanel({ useC2Caas, windowWidth });
-        expect(Boolean(screen.queryByTestId('consonant-LeftFilters-mobileFooterBtn'))).toBe(mobile);
-    });
-
     test.each(['', '?v=c2'])('should retain the legacy header without the C2 prop, regardless of URL "%s"', (query) => {
         window.history.replaceState({}, '', `/${query}`);
         const { config } = renderFilterPanel();

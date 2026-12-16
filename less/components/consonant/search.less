@@ -140,7 +140,7 @@
             }
         }
 
-        .inline-search() {
+        @media @consonant-desktop-up {
             order: -2;
 
             &-inputTitle {
@@ -164,16 +164,6 @@
                 &:hover:after {
                     background-color: @consonantWhite;
                 }
-            }
-        }
-
-        @media @consonant-desktop-up {
-            .inline-search();
-        }
-
-        @media @c2-sidebar-tablet {
-            .consonant-Wrapper--c2.consonant-Wrapper--withLeftFilter & {
-                .inline-search();
             }
         }
     }

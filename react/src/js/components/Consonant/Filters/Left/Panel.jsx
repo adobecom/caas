@@ -11,7 +11,6 @@ import {
 
 
 import Item from './Item';
-import { C2_SIDEBAR_MIN_WIDTH, DESKTOP_MIN_WIDTH } from '../../Helpers/constants';
 import { useConfig } from '../../Helpers/hooks';
 import { filterType } from '../../types/config';
 import { RenderTotalResults } from '../../Helpers/rendering';
@@ -126,29 +125,35 @@ const LeftFilterPanel = forwardRef(({
     const atleastOneFilterSelected = isAtleastOneFilterSelected(filters);
 
     /**
+     * Minimal viewport width to fit desktops/laptops
+     * @type {Number}
+     */
+    const DESKTOP_MIN_WIDTH = 1200;
+
+    /**
      * Whether the current viewport width fits desktops/laptops
      * @type {Boolean}
      */
-    const DESKTOP_SCREEN_SIZE = windowWidth >= (useC2Caas ? C2_SIDEBAR_MIN_WIDTH : DESKTOP_MIN_WIDTH);
+    const DESKTOP_SCREEN_SIZE = windowWidth >= DESKTOP_MIN_WIDTH;
     const useC2Filters = DESKTOP_SCREEN_SIZE && useC2Caas;
 
     /**
      * Whether the current viewport width fits tablets or mobile devices
      * @type {Boolean}
      */
-    const NOT_DESKTOP_SCREEN_SIZE = !DESKTOP_SCREEN_SIZE;
+    const NOT_DESKTOP_SCREEN_SIZE = windowWidth < DESKTOP_MIN_WIDTH;
 
     /**
      * Whether the search bar should be displayed
      * @type {Boolean}
      */
-    const shouldRenderSearchComponent = DESKTOP_SCREEN_SIZE && searchEnabled;
+    const shouldRenderSearchComponent = windowWidth >= DESKTOP_MIN_WIDTH && searchEnabled;
 
     /**
      * Whether the chosen filters should be displayed
      * @type {Boolean}
      */
-    const shouldRenderChosenFilters = DESKTOP_SCREEN_SIZE && selectedFiltersQty > 0;
+    const shouldRenderChosenFilters = windowWidth >= DESKTOP_MIN_WIDTH && selectedFiltersQty > 0;
 
     /**
      * Whether at least one filter exist

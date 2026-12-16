@@ -39,7 +39,6 @@ import JsonProcessor from '../Helpers/JsonProcessor';
 import { useWindowDimensions, useURLState } from '../Helpers/hooks';
 import { Info as LeftInfo } from '../Filters/Left/Info';
 import {
-    C2_SIDEBAR_MIN_WIDTH,
     DESKTOP_MIN_WIDTH,
     FILTER_TYPES,
     FILTER_PANEL,
@@ -182,16 +181,10 @@ const Container = (props) => {
     /**
      **** Constants ****
      */
-    const c2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
-    const useC2Caas = authoredStyle === 'consonant-2' || (c2UrlParam !== null
-        ? c2UrlParam === 'c2'
-        : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on');
     const DESKTOP_SCREEN_SIZE = window.innerWidth >= DESKTOP_MIN_WIDTH;
     const isXorFilter = filterLogic.toLowerCase().trim() === FILTER_TYPES.XOR;
     const isCarouselContainer = authoredLayoutContainer === LAYOUT_CONTAINER.CAROUSEL;
     const isStandardContainer = authoredLayoutContainer !== LAYOUT_CONTAINER.CAROUSEL;
-    const hasC2Sidebar = useC2Caas && isStandardContainer && filterPanelEnabled && filterPanelType === FILTER_PANEL.LEFT;
-    const inlineFilters = hasC2Sidebar ? window.innerWidth >= C2_SIDEBAR_MIN_WIDTH : DESKTOP_SCREEN_SIZE;
     const isCategoriesContainer = authoredLayoutContainer === LAYOUT_CONTAINER.CATEGORIES;
 
     // eslint-disable-next-line no-use-before-define
@@ -898,7 +891,7 @@ const Container = (props) => {
 
         const finalFilters = transformedFilters.map(filterGroup => ({
             ...filterGroup,
-            opened: inlineFilters ? filterGroup.openedOnLoad : false,
+            opened: DESKTOP_SCREEN_SIZE ? filterGroup.openedOnLoad : false,
             items: filterGroup.items.map(filterItem => ({
                 ...filterItem,
                 selected: false,
@@ -986,7 +979,7 @@ const Container = (props) => {
 
         return allFilters.map(filter => ({
             ...filter,
-            opened: inlineFilters ? filter.openedOnLoad : false,
+            opened: DESKTOP_SCREEN_SIZE ? filter.openedOnLoad : false,
             /* istanbul ignore next */
             items: filter.items.filter(item => {
                 const matchesDirectly = tags.includes(item.id)
@@ -1174,7 +1167,7 @@ const Container = (props) => {
                         );
                         const hashedFinalFilters = hashedTransformedFilters.map(filterGroup => ({
                             ...filterGroup,
-                            opened: inlineFilters ? filterGroup.openedOnLoad : false,
+                            opened: DESKTOP_SCREEN_SIZE ? filterGroup.openedOnLoad : false,
                             items: filterGroup.items.map(filterItem => ({
                                 ...filterItem,
                                 selected: false,
@@ -1464,24 +1457,6 @@ const Container = (props) => {
             setSearchQuery('');
         }
     }, [showBookmarks]);
-
-    // Switch layouts without reloading cards or discarding the selected filters.
-    useEffect(() => {
-        if (!hasC2Sidebar) return undefined;
-
-        let inline = window.innerWidth >= C2_SIDEBAR_MIN_WIDTH;
-        const changeLayout = () => {
-            const nextInline = window.innerWidth >= C2_SIDEBAR_MIN_WIDTH;
-            if (inline === nextInline) return;
-            inline = nextInline;
-            batchedUpdates(() => {
-                setShowMobileFilters(false);
-                setFilters(groups => groups.map(group => ({ ...group, opened: false })));
-            });
-        };
-        window.addEventListener('resize', changeLayout);
-        return () => window.removeEventListener('resize', changeLayout);
-    }, [hasC2Sidebar]);
 
     /**
      * Handles focus and escape on mobile filter toggle
@@ -1800,6 +1775,10 @@ const Container = (props) => {
     const filterStr = selectedFiltersItemsQty ? filterNames : 'No Filters';
     const searchQueryStr = searchQuery || 'None';
     const collectionAnalytics = `${collectionStr}Card Collection | Filters: ${filterStr}| Search Query: ${searchQueryStr}`;
+    const c2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
+    const useC2Caas = authoredStyle === 'consonant-2' || (c2UrlParam !== null
+        ? c2UrlParam === 'c2'
+        : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on');
     /**
      * Class name for the consonant wrapper:
      * whether consonant wrapper contains left filter;
