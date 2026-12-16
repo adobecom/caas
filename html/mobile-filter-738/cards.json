@@ -1,0 +1,148 @@
+{
+  "cards": [
+    {
+      "id": "sample0",
+      "styles": {
+        "backgroundImage": "./art0.svg",
+        "backgroundAltText": "Sample"
+      },
+      "contentArea": {
+        "detailText": "Article",
+        "title": "Create a PDF",
+        "description": "Sample content for the mobile filter preview."
+      },
+      "tags": [
+        {
+          "id": "caas:format/article"
+        },
+        {
+          "id": "caas:product/0"
+        },
+        {
+          "id": "caas:industry/0"
+        },
+        {
+          "id": "caas:topic/0"
+        }
+      ],
+      "footer": [],
+      "overlays": {
+        "banner": {
+          "backgroundColor": "#EAEAEA",
+          "fontColor": "#323232",
+          "description": "",
+          "icon": ""
+        },
+        "logo": {
+          "src": ""
+        },
+        "label": {
+          "description": ""
+        },
+        "videoButton": {
+          "url": ""
+        }
+      },
+      "showCard": {
+        "from": "",
+        "until": ""
+      }
+    },
+    {
+      "id": "sample1",
+      "styles": {
+        "backgroundImage": "./art1.svg",
+        "backgroundAltText": "Sample"
+      },
+      "contentArea": {
+        "detailText": "Video",
+        "title": "Organize digital assets",
+        "description": "Sample content for the mobile filter preview."
+      },
+      "tags": [
+        {
+          "id": "caas:format/guide"
+        },
+        {
+          "id": "caas:product/1"
+        },
+        {
+          "id": "caas:industry/1"
+        },
+        {
+          "id": "caas:topic/1"
+        }
+      ],
+      "footer": [],
+      "overlays": {
+        "banner": {
+          "backgroundColor": "#EAEAEA",
+          "fontColor": "#323232",
+          "description": "",
+          "icon": ""
+        },
+        "logo": {
+          "src": ""
+        },
+        "label": {
+          "description": "Webinar"
+        },
+        "videoButton": {
+          "url": ""
+        }
+      },
+      "showCard": {
+        "from": "",
+        "until": ""
+      }
+    },
+    {
+      "id": "sample2",
+      "styles": {
+        "backgroundImage": "./art2.svg",
+        "backgroundAltText": "Sample"
+      },
+      "contentArea": {
+        "detailText": "Guide",
+        "title": "Explore analytics reports",
+        "description": "Sample content for the mobile filter preview."
+      },
+      "tags": [
+        {
+          "id": "caas:format/video"
+        },
+        {
+          "id": "caas:product/2"
+        },
+        {
+          "id": "caas:industry/2"
+        },
+        {
+          "id": "caas:topic/2"
+        }
+      ],
+      "footer": [],
+      "overlays": {
+        "banner": {
+          "backgroundColor": "#EAEAEA",
+          "fontColor": "#323232",
+          "description": "",
+          "icon": ""
+        },
+        "logo": {
+          "src": ""
+        },
+        "label": {
+          "description": ""
+        },
+        "videoButton": {
+          "url": ""
+        }
+      },
+      "showCard": {
+        "from": "",
+        "until": ""
+      }
+    }
+  ]
+}
