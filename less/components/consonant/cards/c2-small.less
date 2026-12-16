@@ -2,7 +2,7 @@
     .consonant-Card.c2-small {
         .card-hover;
 
-        border-radius: 16px;
+        border-radius: @c2-card-radius;
 
         .consonant-Card-header {
             position: relative;
@@ -88,8 +88,8 @@
                 margin-bottom: 10px;
 
                 .product-info-icon {
-                    width: 24px;
-                    height: 24px;
+                    width: @c2-card-icon-size;
+                    height: @c2-card-icon-size;
                     margin-right: 2px;
                 }
 
@@ -102,24 +102,24 @@
         }
 
         .consonant-Card-content {
-            padding: 16px;
+            padding: @c2-card-inset;
 
             .consonant-Card-logo {
-                max-height: 40px;
-                max-width: 96px;
+                max-height: @c2-card-logo-max-height;
+                max-width: @c2-card-logo-max-width;
                 margin: 8px 0;
             }
 
             .consonant-Card-icon img {
-                height: 24px;
-                width: 24px;
+                height: @c2-card-icon-size;
+                width: @c2-card-icon-size;
                 margin: 4px 0;
             }
 
             .consonant-LinkInfobit {
                 color: @consonantBaseColor;
                 text-decoration: none;
-                font-size: 0.8235rem;
+                font-size: @c2-card-link-size;
 
                 &:first-child {
                     margin-left: 0;
