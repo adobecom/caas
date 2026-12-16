@@ -128,13 +128,13 @@ function _qaInstallFetchPatch() {
 export class ConsonantCardCollecton {
     constructor(config, element) {
         const _qaCfg = applyQaConfigOverride(parseToPrimitive(config));
-        // PR 737 review build only. Leave saved BACOM content and other collections intact.
+        // PR 737 and 738 review build only. Leave saved BACOM content and other collections intact.
         const review = new URLSearchParams(window.location.search);
         const variant = review.get('caas_c2_review');
         const collection = _qaCfg.collection;
         if (window.location.hostname === 'business.adobe.com'
             && ['/resources/main', '/resources/main.html'].includes(window.location.pathname)
-            && review.get('caasver') === '0.69.36-c2-review.pr737.2'
+            && review.get('caasver') === '0.69.36-c2-review.pr737-738.1'
             && review.get('v') === 'c2'
             && ['base', 'small'].includes(variant)
             && collection && ['1:2', 'one-half'].includes(collection.cardStyle)) {
