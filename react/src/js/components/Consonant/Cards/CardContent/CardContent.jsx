@@ -51,17 +51,17 @@ const CardContent = ({
                 )}
             </span>
         )}
+        {showLogo && logoSrc &&
+        <div>
+            <img className="consonant-Card-logo" src={logoSrc} alt="" />
+        </div>
+        }
         {showIconAlt && (detailText === '') &&
         <span
             data-testid="consonant-Card-label"
             className="consonant-Card-label">
             {iconAlt}
         </span>
-        }
-        {showLogo && logoSrc &&
-        <div>
-            <img className="consonant-Card-logo" src={logoSrc} alt="" />
-        </div>
         }
         { (showTitle && isTitleOnly && highlightedTitle) &&
             <p
