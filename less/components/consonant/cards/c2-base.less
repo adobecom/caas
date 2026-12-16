@@ -3,7 +3,7 @@
         .card-hover;
         .card-hover-header;
 
-        border-radius: 16px;
+        border-radius: @c2-card-radius;
 
         .consonant-Card-header {
             position: relative;
@@ -15,8 +15,8 @@
             background-size: cover;
             overflow: hidden;
             /* stylelint-disable-next-line property-no-unknown */
-            aspect-ratio: 16/9;
-            border-radius: 16px;
+            aspect-ratio: @c2-base-media-ratio;
+            border-radius: @c2-card-radius;
 
             .consonant-Card-banner {
                 position: absolute;
@@ -111,11 +111,11 @@
         }
 
         .consonant-Card-content {
-            padding: 16px;
+            padding: @c2-card-inset;
 
             .consonant-Card-logo {
-                max-width: 96px;
-                max-height: 40px;
+                max-width: @c2-card-logo-max-width;
+                max-height: @c2-card-logo-max-height;
                 margin: 10px 0;
             }
         }
@@ -123,7 +123,7 @@
         .consonant-LinkInfobit {
             color: @consonantBaseColor;
             text-decoration: none;
-            font-size: 0.8235rem;
+            font-size: @c2-card-link-size;
 
             &:first-child {
                 margin-left: 0;

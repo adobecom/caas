@@ -276,14 +276,14 @@
             }
 
             .consonant-Wrapper--c2 & {
-                width: 252px;
-                max-width: 252px;
+                width: @c2-sidebar-width;
+                max-width: @c2-sidebar-width;
                 padding: 8px 0 16px;
 
                 .consonant-LeftFilters {
                     &-header {
-                        gap: 8px;
-                        padding: 0 0 20px;
+                        gap: @c2-filter-header-gap;
+                        padding: 0 0 @c2-filter-section-gap;
                         border-bottom: 0;
                     }
 
@@ -291,7 +291,7 @@
                         display: flex;
                         flex-wrap: wrap;
                         align-items: center;
-                        gap: 8px;
+                        gap: @c2-filter-header-gap;
                         min-width: 0;
                     }
 
@@ -320,7 +320,7 @@
                     }
 
                     &-chosenFilters {
-                        gap: 8px 12px;
+                        gap: @c2-filter-selection-gap;
                         margin-top: 0;
                         padding-bottom: 24px;
                     }
@@ -343,7 +343,7 @@
                 }
 
                 > .consonant-Search {
-                    padding: 0 0 20px;
+                    padding: 0 0 @c2-filter-section-gap;
 
                     .consonant-Search {
                         &-inputTitle {
@@ -352,14 +352,14 @@
 
                         &-inputWrapper:after {
                             left: auto;
-                            right: 16px;
+                            right: @c2-search-inset;
                             pointer-events: none;
                         }
 
                         &-input {
-                            min-height: 44px;
-                            padding: 0 44px 0 16px;
-                            border-radius: 24px;
+                            min-height: @c2-search-min-height;
+                            padding: 0 @c2-search-icon-space 0 @c2-search-inset;
+                            border-radius: @c2-search-radius;
                             background-color: @consonantLightGrey75;
 
                             &::placeholder {

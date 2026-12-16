@@ -23,9 +23,25 @@
             font-family: Arial, Helvetica, sans-serif;
         }
     </style>
+    <link rel="stylesheet" href="c2-review.css">
 </head>
 
 <body class="page basicpage spectrum spectrum--lightest">
+    <nav aria-label="C2 review examples" style="padding: 16px; display: flex; flex-wrap: wrap; gap: 16px">
+        <strong>C2 review</strong>
+        <a href="?state=collection.cardStyle:c2-base-card,filterPanel.type:left">Base + left filters</a>
+        <a href="?state=collection.cardStyle:c2-base-card,filterPanel.type:top">Base + top filters</a>
+        <a href="?state=collection.cardStyle:c2-small-card,filterPanel.type:left">Small + left filters</a>
+        <a href="?state=collection.cardStyle:c2-small-card,filterPanel.type:top">Small + top filters</a>
+        <a href="?v=c2">One-half</a>
+        <a href="?v=off">Original one-half</a>
+    </nav>
+    <section id="comparison" hidden style="margin: 0 16px; padding: 16px; background: #f3f5fa; color: #202636">
+        <label><input type="checkbox" id="measurements"> Simulate selected Figma measurements</label>
+        <p>Off shows the branch as built. Both cards use a two-line title in the simulation.
+            Base adds a 448px minimum height and weight 900. Small limits body copy to three lines.
+            Left search uses a 40px height. Images and top filters stay as built.</p>
+    </section>
     <div class="container">
         <consonant-card-collection id="output" data-config=""></consonant-card-collection>
     </div>
@@ -55,7 +71,7 @@
                     "style": "call\u002Dto\u002Daction"
                 },
                 "resultsPerPage": 6,
-                "endpoint": "../../caas/mock-json/smoke.json",
+                "endpoint": "../mock-json/smoke.json",
                 "fallbackEndpoint": "",
                 "totalCardsToShow": "1000",
                 "cardStyle": "1:2",
@@ -234,6 +250,8 @@
             });
             config = newConfig;
         }
+        document.getElementById('comparison').hidden =
+            !['c2-base-card', 'c2-small-card'].includes(config.collection.cardStyle);
         document.getElementById('output').setAttribute('data-config', JSON.stringify(config))
     </script>
     <script type="text/javascript" src="../dist/main.source.js"></script>
