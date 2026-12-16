@@ -1,0 +1,170 @@
+// Keep the existing CaaS sidebar breakpoint until tablet landscape is agreed.
+@media only screen and (max-width: @consonant1199PxWidth) {
+    .consonant-Wrapper--c2:not(.consonant-u-themeDark):not(.consonant-u-themeDarkest) .consonant-LeftFilters.is-opened {
+        top: 48px;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 0 0 100vmax fade(black, 48%);
+
+        &:before {
+            content: '';
+            position: absolute;
+            inset: -48px 0 100%;
+        }
+
+        .consonant-LeftFilters {
+            &-header {
+                position: absolute;
+                top: 32px;
+                right: 32px;
+                width: auto;
+                padding: 0;
+                border: 0;
+            }
+
+            &-mobTitle span {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                clip-path: inset(50%);
+            }
+
+            &-mobBack {
+                width: 48px;
+                height: 48px;
+                margin: 0;
+                border-radius: 6px;
+                background: @consonantLightGrey75;
+
+                &:before,
+                &:after {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    width: 14px;
+                    height: 2px;
+                    margin: auto;
+                    background: @consonantBlack;
+                    transform: rotate(45deg);
+                }
+
+                &:after {
+                    transform: rotate(-45deg);
+                }
+            }
+
+            &-mobileFooter {
+                order: -1;
+                flex-wrap: wrap;
+                gap: @c2-filter-header-gap 16px;
+                padding: 32px 96px 32px 32px;
+                min-height: 112px;
+                border: 0;
+                border-bottom: 1px solid @consonantLightGrey200;
+            }
+
+            &-mobileFooterTotalResQty,
+            &-mobileFooterClearBtn,
+            &-mobileFooterBtn {
+                margin: 0;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+                color: @consonantAccessibleGray;
+            }
+
+            &-mobileFooterBtn {
+                order: -1;
+                min-height: 40px;
+                background-color: @consonantBlack;
+                color: @consonantWhite;
+            }
+
+            &-list {
+                padding: 24px;
+            }
+        }
+
+        // Expand the existing groups inline instead of stacking dialogs.
+        .consonant-LeftFilter {
+            &:after,
+            &.is-opened .consonant-LeftFilter-inner:after,
+            &.is-opened .consonant-LeftFilter-footer {
+                display: none;
+            }
+
+            &.is-opened {
+                position: static;
+                display: block;
+                padding: 0 0 32px;
+                background: transparent;
+            }
+
+            &.is-opened .consonant-LeftFilter-inner {
+                max-width: none;
+                max-height: none;
+                border: 0;
+                box-shadow: none;
+            }
+
+            &.is-opened .consonant-LeftFilter-name {
+                padding: 0;
+            }
+
+            &-link {
+                min-width: 0;
+                overflow-wrap: anywhere;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 24px 0;
+                font-weight: 900;
+                color: @consonantBlack;
+
+                &:after {
+                    content: '';
+                    flex-shrink: 0;
+                    width: 8px;
+                    height: 8px;
+                    border: solid currentColor;
+                    border-width: 0 2px 2px 0;
+                    transform: rotate(45deg);
+                }
+            }
+
+            &.is-opened .consonant-LeftFilter-link {
+                padding-bottom: @c2-filter-header-gap;
+            }
+
+            &-items {
+                height: auto;
+                border: 0;
+                overflow: visible;
+            }
+
+            &-itemsItemLabel {
+                min-height: 36px;
+                padding: 6px 10px;
+            }
+
+            &-itemsItemCheckmark {
+                width: 16px;
+                min-width: 16px;
+                height: 16px;
+                border-width: 1px;
+            }
+
+            input[type = checkbox]:checked + .consonant-LeftFilter-itemsItemCheckmark {
+                background: @consonantWhite;
+                border-color: @consonantBlack;
+
+                &:after {
+                    border-color: @consonantBlack;
+                }
+            }
+
+            .filter-selected .consonant-LeftFilter-itemsItemName {
+                font-weight: 700;
+                color: @consonantBlack;
+            }
+        }
+    }
+}
