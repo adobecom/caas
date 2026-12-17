@@ -1,0 +1,136 @@
+// Called from the original desktop rules to preserve cascade order.
+
+.c2-left-filter-panel() {
+    .consonant-Wrapper--c2 & {
+        width: @c2-sidebar-width;
+        max-width: @c2-sidebar-width;
+        padding: 8px 0 16px;
+
+        .consonant-LeftFilters {
+            &-header {
+                gap: @c2-filter-header-gap;
+                padding: 0 0 @c2-filter-section-gap;
+                border-bottom: 0;
+            }
+
+            &-heading {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: @c2-filter-header-gap;
+                min-width: 0;
+            }
+
+            &-deskTitle {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                max-width: none;
+            }
+
+            &-icon {
+                flex-shrink: 0;
+            }
+
+            &-results {
+                .font(0.875rem, 1.1875rem, 700, @consonantAccessibleGray);
+            }
+
+            &-results strong {
+                font-weight: inherit;
+            }
+
+            &-clearLink {
+                flex-shrink: 0;
+                font-weight: 700;
+            }
+
+            &-chosenFilters {
+                gap: @c2-filter-selection-gap;
+                margin-top: 0;
+                padding-bottom: 24px;
+            }
+
+            &-chosenFilters .consonant-ChosenFilter {
+                max-width: 100%;
+                margin: 0;
+                padding: 0 14px 0 0;
+                border: 0;
+                border-radius: 0;
+
+                .font(0.875rem, 1.375rem, 400, @consonantAccessibleGray);
+
+                &:before,
+                &:after {
+                    right: 1px;
+                    background-color: currentColor;
+                }
+            }
+        }
+
+        > .consonant-Search {
+            padding: 0 0 @c2-filter-section-gap;
+
+            .consonant-Search {
+                &-inputTitle {
+                    .hide-all;
+                }
+
+                &-inputWrapper:after {
+                    left: auto;
+                    right: @c2-search-inset;
+                    pointer-events: none;
+                }
+
+                &-input {
+                    min-height: @c2-search-min-height;
+                    padding: 0 @c2-search-icon-space 0 @c2-search-inset;
+                    border-radius: @c2-search-radius;
+                    background-color: @consonantLightGrey75;
+
+                    &::placeholder {
+                        font-style: normal;
+                        color: @consonantAccessibleGray;
+                    }
+
+                    &:not(:placeholder-shown) {
+                        padding-right: 68px;
+                    }
+                }
+
+                &-input:placeholder-shown + .consonant-Search-inputClear {
+                    visibility: hidden;
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+                &-inputClear {
+                    right: 38px;
+                }
+            }
+        }
+    }
+}
+
+.c2-left-filter-option-name() {
+    .consonant-Wrapper--c2 &-itemsItemName {
+        font-weight: 700;
+        color: #000000a3;
+    }
+
+    .consonant-Wrapper--c2 .filter-selected &-itemsItemName {
+        color: #000;
+    }
+}
+
+.c2-left-filter-link-hover() {
+    .consonant-Wrapper--c2 &:hover {
+        color: #000;
+    }
+}
+
+.c2-left-filter-open-link() {
+    .consonant-Wrapper--c2 &.is-opened &-link {
+        color: #000;
+    }
+}
