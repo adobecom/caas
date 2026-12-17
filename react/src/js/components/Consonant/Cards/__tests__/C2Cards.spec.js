@@ -5,6 +5,7 @@ import Card from '../Card';
 import { DEFAULT_PROPS_ONE_HALF } from '../../Testing/Constants/Card';
 import { collection } from '../../Testing/Mocks/config.json';
 import setup from '../../Testing/Utils/Settings';
+import { testA11yForConfigs } from '../../Testing/Utils/a11yTest';
 
 const renderCard = setup(Card, DEFAULT_PROPS_ONE_HALF, { wrapInList: true });
 
@@ -36,4 +37,45 @@ describe('C2 cards', () => {
         expect(screen.queryByTestId('consonant-Card-text')).toBeNull();
         expect(screen.queryByTestId('consonant-DateIntervalInfobit')).toBeNull();
     });
+
+    test('horizontal related card renders a linked title without description or footer', () => {
+        renderCard({ cardStyle: 'c2-horizontal-card', overlayLink: 'https://example.com/article' });
+
+        expect(screen.getByTestId('consonant-Card')).toHaveClass('c2-horizontal--related');
+        expect(screen.getByTestId('consonant-Card-title')).toBeInTheDocument();
+        expect(screen.queryByTestId('consonant-Card-text')).toBeNull();
+        expect(screen.queryByTestId('consonant-Card-footer')).toBeNull();
+        expect(screen.getByRole('link', { name: /3 - Infobit/ })).toHaveAttribute('href', 'https://example.com/article');
+    });
+
+    test('horizontal blog card renders the authored detail and subtle background option', () => {
+        renderCard({ cardStyle: 'c2-horizontal-card' }, {
+            collection: {
+                ...collection,
+                c2HorizontalCard: { variant: 'blog', background: 'subtle' },
+            },
+        });
+
+        expect(screen.getByTestId('consonant-Card')).toHaveClass('c2-horizontal--blog', 'c2-horizontal--subtle');
+        expect(screen.getByTestId('consonant-Card-text')).toHaveTextContent('Some Description');
+        expect(screen.queryByTestId('consonant-Card-footer')).toBeNull();
+    });
+
+    test('horizontal video remains available and hidden carousel cards are not focusable', () => {
+        renderCard({ cardStyle: 'c2-horizontal-card', ariaHidden: true, tabIndex: -1 });
+
+        expect(screen.getByTestId('consonant-Card-videoIco')).toHaveAttribute('tabindex', '-1');
+        expect(screen.getByLabelText('3 - Infobit')).toHaveAttribute('aria-hidden', 'true');
+        expect(screen.getByLabelText('3 - Infobit')).toHaveAttribute('tabindex', '-1');
+    });
+
+    testA11yForConfigs(renderCard, [
+        { name: 'C2 horizontal related card', props: { cardStyle: 'c2-horizontal-card' } },
+    ]);
+
+    testA11yForConfigs((props) => renderCard(props, {
+        collection: { ...collection, c2HorizontalCard: { variant: 'blog' } },
+    }), [
+        { name: 'C2 horizontal blog card', props: { cardStyle: 'c2-horizontal-card' } },
+    ]);
 });

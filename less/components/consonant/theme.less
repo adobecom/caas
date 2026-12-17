@@ -603,6 +603,25 @@
                 }
             }
 
+            &-Card.c2-horizontal {
+                border-color: @consonantGray300;
+                background-color: @consonantBaseColor;
+
+                .consonant-Card-header {
+                    background-color: @consonantGray300;
+                }
+
+                .consonant-Card-label,
+                .consonant-Card-text {
+                    color: @consonantGray800;
+                }
+
+                .consonant-Card-title,
+                &.c2-horizontal--blog .consonant-Card-label {
+                    color: @consonantGray900;
+                }
+            }
+
             /* consonant-CardFooter */
 
             &-CardFooter {
@@ -836,3 +855,12 @@
 /* Start themes generation */
 
 .buildThemes(1);
+
+.consonant-u-themeLight .consonant-CardsGrid .consonant-Card.c2-horizontal.c2-horizontal--subtle {
+    background-color: @consonantLightGrey75;
+}
+
+.consonant-u-themeDark .consonant-CardsGrid .consonant-Card.c2-horizontal.c2-horizontal--subtle,
+.consonant-u-themeDarkest .consonant-CardsGrid .consonant-Card.c2-horizontal.c2-horizontal--subtle {
+    background-color: @consonantDarkGrey400;
+}

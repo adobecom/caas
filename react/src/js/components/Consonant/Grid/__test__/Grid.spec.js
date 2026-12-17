@@ -181,6 +181,34 @@ describe('Consonant/Grid', () => {
         expect(cardElement).toHaveClass('blade-card');
     });
 
+    test('should render the configured C2 horizontal blog card in a collection', () => {
+        renderCardsGrid({
+            useC2Caas: true,
+            pages: 1,
+            cards: [{
+                ...DEFAULT_PROPS.cards[0],
+                contentArea: { title: 'Blog title', description: 'Blog detail' },
+            }],
+        }, {
+            collection: {
+                cardStyle: 'c2-horizontal-card',
+                c2HorizontalCard: { variant: 'blog' },
+            },
+        });
+        expect(screen.getByTestId('consonant-Card')).toHaveClass('c2-horizontal--blog');
+        expect(screen.getByTestId('consonant-Card-text')).toHaveTextContent('Blog detail');
+    });
+
+    test('should apply the one-up layout for a C2 horizontal collection', () => {
+        renderCardsGrid({}, {
+            collection: {
+                cardStyle: 'c2-horizontal-card',
+                layout: { type: '1up' },
+            },
+        });
+        expect(screen.getByTestId('consonant-CardsGrid')).toHaveClass('consonant-CardsGrid--1up');
+    });
+
     test('should apply card hover grow effect when specified', () => {
         renderCardsGrid({}, { collection: { cardHoverEffect: 'grow' } });
         const gridElement = screen.getByTestId('consonant-CardsGrid');
