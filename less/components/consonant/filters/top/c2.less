@@ -1,0 +1,232 @@
+// Horizontal filters only. Smaller viewports use the shared mobile panel.
+@media @consonant-desktop-up {
+    .consonant-Wrapper--c2:not(.consonant-u-themeDark):not(.consonant-u-themeDarkest) .consonant-TopFilters:not(.consonant-TopFilters--withLightText) {
+        padding-bottom: 24px;
+
+        .consonant-TopFilters {
+            &-inner,
+            &-filtersWrapper,
+            &-filters {
+                align-items: center;
+                gap: 8px @c2-top-filter-gap;
+            }
+
+            &-filtersWrapper {
+                padding-inline-start: @c2-top-filter-inset;
+            }
+
+            &-title {
+                margin: 0;
+                padding-inline-start: 20px;
+                padding-bottom: 4px;
+                background: url(@consonant-FiltersInfo-btnIco-src) no-repeat left center;
+                background-size: 16px;
+                background-position-y: calc(50% - 2px);
+                font-size: 0.875rem;
+                color: @c2-top-filter-ink;
+
+                &:dir(rtl) {
+                    background-position-x: right;
+                }
+            }
+
+            &-filters,
+            &-moreBtn {
+                margin: 0;
+            }
+
+            &-clearBtn {
+                color: @c2-top-filter-ink;
+            }
+
+            &-searchIcoWrapper > .consonant-Search {
+                width: @c2-top-filter-search-width;
+                right: 0;
+                margin: 0;
+                padding: 0;
+
+                .consonant-Search-inputWrapper:after {
+                    left: auto;
+                    inset-inline-end: @c2-search-inset;
+                    pointer-events: none;
+                }
+
+                .consonant-Search-inputClear {
+                    right: auto;
+                    inset-inline-end: 38px;
+                    background-color: @consonantGray300;
+
+                    &:before,
+                    &:after {
+                        background-color: @c2-top-filter-ink;
+                    }
+                }
+
+                input:placeholder-shown + .consonant-Search-inputClear {
+                    display: none;
+                }
+
+                input {
+                    min-height: @c2-top-filter-search-height;
+                    padding-inline: @c2-search-inset @c2-search-icon-space;
+                    border-radius: @c2-top-filter-search-radius;
+
+                    &:not(:focus) {
+                        background-color: @c2-top-filter-search-fill;
+                        border-color: @c2-top-filter-border;
+                    }
+
+                    &:not(:placeholder-shown) {
+                        padding-inline-end: 68px;
+                    }
+
+                    &::placeholder {
+                        font-style: normal;
+                        color: @c2-top-filter-secondary;
+                    }
+                }
+            }
+        }
+
+        .consonant-TopFilter {
+            margin: 0;
+
+            &:after {
+                display: block;
+                left: auto;
+                right: auto;
+                inset-inline-end: 3px;
+                bottom: 4px;
+                width: 7px;
+                height: 7px;
+                border-color: @c2-top-filter-ink;
+            }
+
+            &.is-opened:after {
+                transform: rotate(135deg) translate(-1px, 1px);
+            }
+
+            &-inner,
+            &-link {
+                background-color: transparent;
+            }
+
+            &-link {
+                min-height: 36px;
+                height: auto;
+                padding: 0;
+                padding-inline-end: 20px;
+                padding-bottom: 4px;
+                border: 0;
+                text-transform: none;
+                color: @c2-top-filter-ink;
+            }
+
+            &-link:hover {
+                text-decoration: underline;
+            }
+
+            &.is-opened .consonant-TopFilter-link {
+                font-weight: 700;
+            }
+
+            &-selectedItemsQty:not(:empty) {
+                display: flex;
+                visibility: visible;
+                margin: 0;
+                margin-inline-start: 4px;
+                padding: 0;
+                font: inherit;
+                color: inherit;
+
+                &:before {
+                    content: '(';
+                }
+
+                &:after {
+                    content: ')';
+                    position: static;
+                    width: auto;
+                    height: auto;
+                    background: none;
+                }
+            }
+
+            &.is-opened .consonant-TopFilter-absoluteWrapper {
+                top: 39px;
+                left: auto;
+                right: auto;
+                inset-inline-start: -8px;
+                width: @c2-top-filter-menu-width;
+                max-height: none;
+                border-color: @c2-top-filter-border;
+                border-radius: @c2-top-filter-menu-radius;
+                box-shadow: @c2-top-filter-menu-shadow;
+            }
+
+            &-items {
+                height: auto;
+                max-height: ~'min(295px, 50vh)';
+                padding-block: 16px 15px;
+                border: 0;
+            }
+
+            &-itemLabel {
+                padding: 8px 26px;
+            }
+
+            &-itemName {
+                text-transform: none;
+                color: @c2-top-filter-secondary;
+            }
+
+            &-itemCheckmark {
+                border-radius: 2px;
+                min-width: 16px;
+                height: 16px;
+                border: 1.5px solid @c2-top-filter-secondary;
+
+                &:after {
+                    border-color: @c2-top-filter-ink;
+                }
+            }
+
+            input[type = checkbox]:checked + .consonant-TopFilter-itemCheckmark {
+                background: @consonantWhite;
+                border-color: @c2-top-filter-ink;
+            }
+
+            input:checked ~ .consonant-TopFilter-itemName {
+                color: @c2-top-filter-ink;
+                font-weight: 700;
+            }
+
+            &-footer {
+                padding: 24px;
+                border-color: @c2-top-filter-border;
+                flex-wrap: wrap;
+                gap: 8px 16px;
+            }
+
+            &-footerClearBtn,
+            &-footerResQty {
+                margin: 0;
+                color: @c2-top-filter-secondary;
+                font-weight: 400;
+            }
+
+            &-footerClearBtn {
+                order: -1;
+                margin-inline-end: auto;
+            }
+
+            &-footerBtn {
+                min-width: 85px;
+                font-weight: 400;
+                min-height: 34px;
+                margin: 0;
+                background-color: @c2-top-filter-ink;
+            }
+        }
+    }
+}
