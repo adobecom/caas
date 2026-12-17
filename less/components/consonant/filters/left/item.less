@@ -513,14 +513,7 @@
                 color: @consonantGray900;
             }
 
-            .consonant-Wrapper--c2 &-itemsItemName {
-                font-weight: 700;
-                color: #000000a3;
-            }
-
-            .consonant-Wrapper--c2 .filter-selected &-itemsItemName {
-                color: #000;
-            }
+            .c2-left-filter-option-name();
 
             /* End related to filter items */
 
@@ -541,9 +534,7 @@
                     color: @consonantDarkGrey300;
                 }
 
-                .consonant-Wrapper--c2 &:hover {
-                    color: #000;
-                }
+                .c2-left-filter-link-hover();
 
                 &:focus {
                     border-color: @consonantFocusedColor;
@@ -603,9 +594,7 @@
                 color: @consonantDarkGrey300;
             }
 
-            .consonant-Wrapper--c2 &.is-opened &-link {
-                color: #000;
-            }
+            .c2-left-filter-open-link();
 
             &.is-opened &-items {
                 padding-top: 4px;
