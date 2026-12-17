@@ -95,6 +95,16 @@
     &--1up {
         grid-template-columns: minmax(0, 1fr);
 
+        .consonant-Wrapper--carousel & {
+            width: 100%;
+            grid-template-columns: 100%;
+            grid-auto-columns: 100%;
+
+            &:after {
+                display: none;
+            }
+        }
+
         .consonant-Card.c2-horizontal .consonant-Card-header {
             width: @c2-horizontal-blog-media-width;
         }

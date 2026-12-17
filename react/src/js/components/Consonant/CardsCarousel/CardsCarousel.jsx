@@ -85,6 +85,7 @@ function CardsCarousel({
     // eslint-disable-next-line no-use-before-define
     const isIncremental = isMobile() || getConfig('pagination', 'animationStyle').includes('incremental');
     const renderOverlay = getConfig('collection', 'useOverlayLinks');
+    const isHorizontalOneUp = cardsUp === '1up' && cardStyle === 'c2-horizontal-card';
 
     if (cardsUp.includes('2up')) {
         cardWidth = getCardWidth('2up', gridGap);
@@ -329,13 +330,21 @@ function CardsCarousel({
         }
     }
 
+    function horizontalOneUpDistance(carousel) {
+        const [first, second] = carousel.querySelectorAll('.consonant-Card');
+        if (!first || !second) return 0;
+        return Math.abs(second.getBoundingClientRect().left - first.getBoundingClientRect().left);
+    }
+
     function nextButtonClick() {
-        if (isMobile()) {
+        if (isMobile() && !isHorizontalOneUp) {
             centerClick();
         } else {
             const carousel = carouselRef.current;
             const scrollDirection = window.getComputedStyle(carousel).direction === 'rtl' ? -1 : 1;
-            carousel.scrollLeft += ((cardWidth + gridGap) * cardsShiftedPerClick * scrollDirection);
+            const distance = isHorizontalOneUp
+                ? horizontalOneUpDistance(carousel) : (cardWidth + gridGap) * cardsShiftedPerClick;
+            carousel.scrollLeft += distance * scrollDirection;
             setVisibleCards('next');
             setAriaAttributes(carousel);
             showPrevButton();
@@ -344,12 +353,14 @@ function CardsCarousel({
     }
 
     function prevButtonClick() {
-        if (isMobile()) {
+        if (isMobile() && !isHorizontalOneUp) {
             centerClick(-1);
         } else {
             const carousel = carouselRef.current;
             const scrollDirection = window.getComputedStyle(carousel).direction === 'rtl' ? -1 : 1;
-            carousel.scrollLeft -= ((cardWidth + gridGap) * cardsShiftedPerClick * scrollDirection);
+            const distance = isHorizontalOneUp
+                ? horizontalOneUpDistance(carousel) : (cardWidth + gridGap) * cardsShiftedPerClick;
+            carousel.scrollLeft -= distance * scrollDirection;
             setVisibleCards('prev');
             setAriaAttributes(carousel);
             showNextButton();

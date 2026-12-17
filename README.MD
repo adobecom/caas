@@ -56,6 +56,14 @@ const config = {
 Top-level `style` selects collection styling; it does not replace
 `collection.cardStyle`, which selects the individual card format.
 
+For a horizontal C2 card, set `collection.cardStyle` to `c2-horizontal-card`.
+The optional `collection.c2HorizontalCard.variant` is `related` by default;
+set it to `blog` to display the card description as secondary detail. Set
+`collection.c2HorizontalCard.background` to `subtle` for a subtle surface;
+otherwise the default surface is used. `collection.setCardBorders` controls
+the border on the default surface. Set `collection.layout.type` to `1up` for
+a one-column layout with wider media.
+
 C2 includes a new desktop filter header, inline result count, rounded search
 field, and borderless selected filters. Filter styles are scoped to the parent
 `.consonant-Wrapper--c2` class; no C2 modifier is added to the filter panel itself.
