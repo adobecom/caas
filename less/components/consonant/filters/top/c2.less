@@ -8,19 +8,25 @@
             &-filtersWrapper,
             &-filters {
                 align-items: center;
-                gap: 8px 24px;
+                gap: 8px @c2-top-filter-gap;
+            }
+
+            &-filtersWrapper {
+                padding-inline-start: @c2-top-filter-inset;
             }
 
             &-title {
                 margin: 0;
-                padding-inline-start: 26px;
+                padding-inline-start: 20px;
+                padding-bottom: 4px;
                 background: url(@consonant-FiltersInfo-btnIco-src) no-repeat left center;
-                background-size: 18px;
+                background-size: 16px;
+                background-position-y: calc(50% - 2px);
                 font-size: 0.875rem;
-                color: @consonantBlack;
+                color: @c2-top-filter-ink;
 
                 &:dir(rtl) {
-                    background-position: right center;
+                    background-position-x: right;
                 }
             }
 
@@ -30,11 +36,11 @@
             }
 
             &-clearBtn {
-                color: @consonantBlack;
+                color: @c2-top-filter-ink;
             }
 
             &-searchIcoWrapper > .consonant-Search {
-                width: 250px;
+                width: @c2-top-filter-search-width;
                 right: 0;
                 margin: 0;
                 padding: 0;
@@ -52,7 +58,7 @@
 
                     &:before,
                     &:after {
-                        background-color: @consonantBlack;
+                        background-color: @c2-top-filter-ink;
                     }
                 }
 
@@ -61,10 +67,14 @@
                 }
 
                 input {
-                    min-height: 40px;
-                    border-radius: @c2-search-radius;
-                    background-color: @consonantLightGrey100;
+                    min-height: @c2-top-filter-search-height;
                     padding-inline: @c2-search-inset @c2-search-icon-space;
+                    border-radius: @c2-top-filter-search-radius;
+
+                    &:not(:focus) {
+                        background-color: @c2-top-filter-search-fill;
+                        border-color: @c2-top-filter-border;
+                    }
 
                     &:not(:placeholder-shown) {
                         padding-inline-end: 68px;
@@ -72,6 +82,7 @@
 
                     &::placeholder {
                         font-style: normal;
+                        color: @c2-top-filter-secondary;
                     }
                 }
             }
@@ -85,9 +96,10 @@
                 left: auto;
                 right: auto;
                 inset-inline-end: 3px;
+                bottom: 4px;
                 width: 7px;
                 height: 7px;
-                border-color: @consonantBlack;
+                border-color: @c2-top-filter-ink;
             }
 
             &.is-opened:after {
@@ -104,9 +116,10 @@
                 height: auto;
                 padding: 0;
                 padding-inline-end: 20px;
+                padding-bottom: 4px;
                 border: 0;
                 text-transform: none;
-                color: @consonantBlack;
+                color: @c2-top-filter-ink;
             }
 
             &-link:hover {
@@ -140,49 +153,57 @@
             }
 
             &.is-opened .consonant-TopFilter-absoluteWrapper {
-                width: 275px;
+                top: 39px;
+                left: auto;
+                right: auto;
+                inset-inline-start: -8px;
+                width: @c2-top-filter-menu-width;
                 max-height: none;
-                border-radius: 16px;
-                box-shadow: 20px 24px 40px fade(black, 16%);
+                border-color: @c2-top-filter-border;
+                border-radius: @c2-top-filter-menu-radius;
+                box-shadow: @c2-top-filter-menu-shadow;
             }
 
             &-items {
                 height: auto;
                 max-height: ~'min(295px, 50vh)';
-                padding-block: 16px;
+                padding-block: 16px 15px;
                 border: 0;
             }
 
             &-itemLabel {
-                padding: 8px 24px;
+                padding: 8px 26px;
             }
 
             &-itemName {
                 text-transform: none;
-                color: @consonantBlack;
+                color: @c2-top-filter-secondary;
             }
 
             &-itemCheckmark {
+                border-radius: 2px;
                 min-width: 16px;
                 height: 16px;
-                border: 1px solid @consonantBlack;
+                border: 1.5px solid @c2-top-filter-secondary;
 
                 &:after {
-                    border-color: @consonantBlack;
+                    border-color: @c2-top-filter-ink;
                 }
             }
 
             input[type = checkbox]:checked + .consonant-TopFilter-itemCheckmark {
                 background: @consonantWhite;
-                border-color: @consonantBlack;
+                border-color: @c2-top-filter-ink;
             }
 
             input:checked ~ .consonant-TopFilter-itemName {
+                color: @c2-top-filter-ink;
                 font-weight: 700;
             }
 
             &-footer {
                 padding: 24px;
+                border-color: @c2-top-filter-border;
                 flex-wrap: wrap;
                 gap: 8px 16px;
             }
@@ -190,7 +211,7 @@
             &-footerClearBtn,
             &-footerResQty {
                 margin: 0;
-                color: @consonantBlack;
+                color: @c2-top-filter-secondary;
                 font-weight: 400;
             }
 
@@ -200,9 +221,11 @@
             }
 
             &-footerBtn {
-                min-width: 0;
+                min-width: 85px;
+                font-weight: 400;
+                min-height: 34px;
                 margin: 0;
-                background-color: @consonantBlack;
+                background-color: @c2-top-filter-ink;
             }
         }
     }
