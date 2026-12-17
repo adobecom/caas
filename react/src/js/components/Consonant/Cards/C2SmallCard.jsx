@@ -52,7 +52,6 @@ const C2SmallCard = () => {
                 tagImage: productData.tagImage,
                 title: productData.title
             };
-            console.log('productInfo:', productInfo);
         } else {
             showDetails = false;
         }

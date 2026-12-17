@@ -13,13 +13,8 @@
 
 /* Default theme colors */
 
-/* Consonant 2 black */
-
-@consonantBlack: #131313;
-
-/* end consonant 2 */
-
 @consonantBaseColor: #fff;
+@consonantBlack: #131313;
 
 /* Gray */
 
@@ -72,6 +67,7 @@
 
 .themeDefs(Light) {
     @consonantBaseColor: #fff;
+    @consonantBlack: #131313;
 
     /* Gray */
 
@@ -121,6 +117,7 @@
 
 .themeDefs(Dark) {
     @consonantBaseColor: #323232;
+    @consonantBlack: #fafafa;
 
     /* Gray */
 
@@ -171,6 +168,7 @@
 
 .themeDefs(Darkest) {
     @consonantBaseColor: #1e1e1e;
+    @consonantBlack: #fafafa;
 
     /* Gray */
 
@@ -599,9 +597,9 @@
                         background-color: @consonantBaseColor;
                     }
 
-                    .consonant-LinkInfobit {
-                        color: @consonantBaseColor;
-                    }
+                    // .consonant-LinkInfobit {
+                    //     color: @consonantBlack;
+                    // }
                 }
             }
 
