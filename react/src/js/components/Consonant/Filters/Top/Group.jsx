@@ -230,6 +230,7 @@ const Group = (props) => {
                                 type="button"
                                 className="consonant-TopFilter-link"
                                 data-testid="consonant-TopFilter-link"
+                                aria-expanded={isOpened}
                                 onClick={handleToggle}
                                 tabIndex="0">
                                 {filterLabel}
