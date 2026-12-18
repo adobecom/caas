@@ -9,6 +9,32 @@ import setup from '../../Testing/Utils/Settings';
 const renderCard = setup(Card, DEFAULT_PROPS_ONE_HALF, { wrapInList: true });
 
 describe('C2 cards', () => {
+    test('horizontal card renders without options', () => {
+        renderCard({
+            cardStyle: 'c2-horizontal-card',
+            contentArea: { title: 'Horizontal title', detailText: 'Horizontal details' },
+        });
+
+        expect(screen.getByTestId('consonant-Card')).toHaveClass('c2-horizontal-card');
+        expect(screen.getByTestId('consonant-Card-title')).toHaveTextContent('Horizontal title');
+        expect(screen.getByTestId('consonant-Card-label')).toHaveTextContent('Horizontal details');
+    });
+
+    test('horizontal card uses its configuration to hide details', () => {
+        renderCard({
+            cardStyle: 'c2-horizontal-card',
+            contentArea: { title: 'Horizontal title', detailText: 'Horizontal details' },
+        }, {
+            collection: {
+                ...collection,
+                c2HorizontalCard: { hideDetailsText: true },
+            },
+        });
+
+        expect(screen.getByTestId('consonant-Card-title')).toHaveTextContent('Horizontal title');
+        expect(screen.queryByTestId('consonant-Card-label')).toBeNull();
+    });
+
     test.each(['c2-base', 'c2-small'])('%s renders the authored content and footer', (style) => {
         const { props } = renderCard({
             cardStyle: `${style}-card`,

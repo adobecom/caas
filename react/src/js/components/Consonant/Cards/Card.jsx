@@ -51,6 +51,7 @@ import ButtonCard from './ButtonCard';
 import FlexCard from './FlexCard';
 import C2BaseCard from './C2BaseCard';
 import C2SmallCard from './C2SmallCard';
+import C2HorizontalCard from './c2-HorizontalCard'; 
 
 const CARD_STYLES = {
     'one-half': OneHalf,
@@ -70,6 +71,7 @@ const CARD_STYLES = {
     'flex-card': FlexCard,
     'c2-base-card': C2BaseCard,
     'c2-small-card': C2SmallCard,
+    'c2-horizontal-card': C2HorizontalCard,
 };
 
 const CardType = {
@@ -227,6 +229,7 @@ const Card = (props) => {
     const useRoundedCorners = getConfig('collection', 'useRoundedCorners') || false;
     const flexCardOptions = getConfig('collection', 'flexCard');
     const c2SmallCardOptions = getConfig('collection', 'c2SmallCard');
+    const c2HorizontalCardOptions = getConfig('collection', 'c2HorizontalCard');
 
     const cardClassName = classNames({
         'consonant-Card': true,
@@ -464,6 +467,7 @@ const Card = (props) => {
         cta2Text,
         flexCardOptions,
         c2SmallCardOptions,
+        c2HorizontalCardOptions,
         hasBanner,
         disableBanners,
         bannerBackgroundColor: bannerBackgroundColorToUse,
