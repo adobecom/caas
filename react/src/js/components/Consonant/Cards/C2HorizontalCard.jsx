@@ -1,4 +1,6 @@
 import React from 'react';
+import classNames from 'classnames';
+import { useConfig } from '../Helpers/hooks';
 import { useCardData } from './CardContext';
 import CardHeader from './CardHeader/CardHeader';
 import CardContent from './CardContent/CardContent';
@@ -15,13 +17,21 @@ const C2HorizontalCard = () => {
         highlightedDescription, description, parseMarkDown,
         linkBlockerTarget, overlay, ctaText, onFocus, tabIndex, ariaHidden,
     } = useCardData();
-    const isBlog = c2HorizontalCardOptions?.variant === 'blog';
-    const background = c2HorizontalCardOptions?.background === 'subtle';
+    const getConfig = useConfig();
+    const isBlog = !c2HorizontalCardOptions?.hideDescription
+        && c2HorizontalCardOptions?.variant !== 'related';
+    const background = c2HorizontalCardOptions?.background ?? getConfig('collection', 'c2CardBackground');
+    const classes = classNames('c2-horizontal', cardClassName, {
+        'c2-horizontal--blog': isBlog,
+        'c2-horizontal--related': !isBlog,
+        'c2-horizontal--subtle': background === 'subtle',
+        'c2-horizontal--transparent': background === 'transparent',
+    });
 
     return (
         <li
             daa-lh={lh}
-            className={`c2-horizontal ${isBlog ? 'c2-horizontal--blog' : 'c2-horizontal--related'}${background ? ' c2-horizontal--subtle' : ''} ${cardClassName}`}
+            className={classes}
             data-testid="consonant-Card"
             id={id}
             {...(country && { 'data-country': country })}

@@ -57,11 +57,15 @@ Top-level `style` selects collection styling; it does not replace
 `collection.cardStyle`, which selects the individual card format.
 
 For a horizontal C2 card, set `collection.cardStyle` to `c2-horizontal-card`.
-The optional `collection.c2HorizontalCard.variant` is `related` by default;
-set it to `blog` to display the card description as secondary detail. Set
-`collection.c2HorizontalCard.background` to `subtle` for a subtle surface;
-otherwise the default surface is used. `collection.setCardBorders` controls
-the border on the default surface. Set `collection.layout.type` to `1up` for
+The description is shown by default; set
+`collection.c2HorizontalCard.hideDescription` to `true` to hide it. The
+previously supported `collection.c2HorizontalCard.variant` values `related`
+and `blog` still hide and show the description respectively, unless
+`hideDescription` is `true`. Use `collection.c2CardBackground` to select
+`default`, `subtle`, or `transparent`. An explicit
+`collection.c2HorizontalCard.background` takes precedence for compatibility.
+`collection.setCardBorders` controls the border except on the subtle surface.
+Set `collection.layout.type` to `1up` for
 a one-column grid with wider media. Horizontal cards do not support carousels.
 
 C2 includes a new desktop filter header, inline result count, rounded search

@@ -34,7 +34,11 @@ describe('C2 horizontal card integration', () => {
             cfg.style = 'consonant-2';
             cfg.collection.endpoint = '/cards';
             cfg.collection.cardStyle = 'c2-horizontal-card';
-            cfg.collection.c2HorizontalCard = { variant: url.searchParams.get('variant') || 'related' };
+            const variant = url.searchParams.get('variant');
+            if (variant) cfg.collection.c2HorizontalCard = { variant };
+            if (url.searchParams.has('hideDescription')) cfg.collection.c2HorizontalCard = { hideDescription: true };
+            cfg.collection.c2CardBackground = url.searchParams.get('background') || 'default';
+            cfg.collection.mode = url.searchParams.get('mode') || 'light';
             cfg.collection.layout = { type: url.searchParams.get('layout') || '1up', gutter: '1x', container: '1200MaxWidth' };
             cfg.collection.setCardBorders = true;
             cfg.filterPanel.enabled = false;
@@ -46,6 +50,33 @@ describe('C2 horizontal card integration', () => {
         });
         await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
         origin = `http://127.0.0.1:${server.address().port}`;
+    });
+
+    ['light', 'dark', 'darkest'].forEach((mode) => {
+        ['default', 'subtle', 'transparent'].forEach((background) => {
+            [false, true].forEach((hideDescription) => {
+                it(`honors Milo ${mode} ${background} settings with description ${hideDescription ? 'hidden' : 'shown'}`, async () => {
+                    await browser.url(`${origin}/?mode=${mode}&background=${background}${hideDescription ? '&hideDescription' : ''}`);
+                    await $('.c2-horizontal').waitForDisplayed();
+                    const result = await browser.execute(() => {
+                        const card = document.querySelector('.c2-horizontal');
+                        return {
+                            detail: card.querySelector('.consonant-Card-text')?.textContent,
+                            background: getComputedStyle(card).backgroundColor,
+                            border: getComputedStyle(card).borderTopWidth,
+                        };
+                    });
+                    assert.strictEqual(result.detail, hideDescription ? null : '6 min read');
+                    if (background === 'transparent') assert.strictEqual(result.background, 'rgba(0, 0, 0, 0)');
+                    if (background === 'subtle') {
+                        assert.strictEqual(result.background, mode === 'light' ? 'rgb(248, 248, 248)' : 'rgb(80, 80, 80)');
+                        assert.strictEqual(result.border, '0px');
+                    } else {
+                        assert.strictEqual(result.border, '1px');
+                    }
+                });
+            });
+        });
     });
 
     after(async () => {
