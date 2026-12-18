@@ -96,6 +96,7 @@ const Grid = (props) => {
     const paginationType = getConfig('pagination', 'type');
     const collectionButtonStyle = getConfig('collection', 'collectionButtonStyle');
     const cardHoverEffect = getConfig('collection', 'cardHoverEffect');
+    const isCarousel = containerType === 'carousel';
     let customCard;
     try {
         /* eslint-disable-next-line no-new-func */
@@ -113,6 +114,7 @@ const Grid = (props) => {
     const gridClass = classNames({
         'consonant-CardsGrid': true,
         'consonant-CardsGrid--c2': useC2Caas,
+        'consonant-CardsGrid--1up': !isCarousel && cardsGridLayout === GRID_TYPE.ONE_UP && collectionStyleOverride === 'c2-horizontal-card',
         'consonant-CardsGrid--2up': cardsGridLayout === GRID_TYPE.TWO_UP,
         'consonant-CardsGrid--3up': cardsGridLayout === GRID_TYPE.THREE_UP,
         'consonant-CardsGrid--4up': cardsGridLayout === GRID_TYPE.FOUR_UP,
@@ -156,6 +158,8 @@ const Grid = (props) => {
     /* *** MWPW-164509 *** */
     const cardsPerPage = () => {
         switch (cardsGridLayout) {
+            case GRID_TYPE.ONE_UP:
+                return !isCarousel && collectionStyleOverride === 'c2-horizontal-card' ? 1 : 2;
             case GRID_TYPE.BLADE:
                 return 1;
             case GRID_TYPE.FIVE_UP:
@@ -168,12 +172,6 @@ const Grid = (props) => {
                 return 2;
         }
     };
-
-    /**
-     * Whether the grid is a carousel
-     * @type {Boolean}
-     */
-    const isCarousel = containerType === 'carousel';
 
     /**
      * Whether the paginator component is being used
