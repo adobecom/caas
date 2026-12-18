@@ -8,7 +8,7 @@
         height: @c2-horizontal-height;
         min-height: @c2-horizontal-height;
         padding: 0;
-        border-color: #dadada;
+        border-color: @c2-horizontal-border;
         border-radius: @c2-card-radius;
         text-align: start;
 
@@ -34,7 +34,8 @@
             .consonant-Card-banner {
                 position: absolute;
                 top: 16px;
-                right: 0;
+                /* stylelint-disable-next-line property-no-unknown */
+                inset-inline-end: 0;
                 z-index: 1;
                 max-width: 90%;
                 padding: 4px 8px;
@@ -43,7 +44,8 @@
 
                 &IconWrapper {
                     display: inline-block;
-                    margin-right: 4px;
+                    /* stylelint-disable-next-line property-no-unknown */
+                    margin-inline-end: 4px;
 
                     img {
                         width: 8px;
@@ -60,20 +62,16 @@
             }
         }
 
-        &.c2-horizontal--blog .consonant-Card-header {
-            width: @c2-horizontal-blog-media-width;
-        }
-
         .consonant-Card-content {
             min-width: 0;
             padding: 0 @c2-card-inset;
-            gap: 8px;
+            gap: @c2-horizontal-content-gap;
             justify-content: center;
         }
 
         &.c2-horizontal--subtle .consonant-Card-content,
         &:not(.consonant-u-noBorders) .consonant-Card-content {
-            padding: 0 24px;
+            padding: 0 @c2-horizontal-content-inset;
         }
 
         .consonant-Card-label,
@@ -88,7 +86,7 @@
 
         .consonant-Card-title {
             margin: 0;
-            .font(1.125rem, 1.125rem, 900, #000);
+            .font(1.125rem, 1.125rem, 900, @c2-horizontal-ink);
             .line-clamp(4);
 
             font-family: var(--heading-font-family, "Adobe Clean Display", adobe-clean-display, "adobe-clean", sans-serif);
@@ -96,7 +94,7 @@
         }
 
         &.c2-horizontal--blog .consonant-Card-label {
-            color: #000;
+            color: @c2-horizontal-ink;
         }
     }
 

@@ -209,6 +209,16 @@ describe('Consonant/Grid', () => {
         expect(screen.getByTestId('consonant-CardsGrid')).toHaveClass('consonant-CardsGrid--1up');
     });
 
+    test('should not apply the horizontal one-up grid layout to a carousel', () => {
+        renderCardsGrid({ containerType: 'carousel' }, {
+            collection: {
+                cardStyle: 'c2-horizontal-card',
+                layout: { type: '1up' },
+            },
+        });
+        expect(screen.getByTestId('consonant-CardsGrid')).not.toHaveClass('consonant-CardsGrid--1up');
+    });
+
     test('should apply card hover grow effect when specified', () => {
         renderCardsGrid({}, { collection: { cardHoverEffect: 'grow' } });
         const gridElement = screen.getByTestId('consonant-CardsGrid');
