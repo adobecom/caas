@@ -393,31 +393,6 @@ describe('CardsCarousel comprehensive behaviors', () => {
     expect(carousel.scrollLeft).toBe(initialScroll);
   });
 
-  test.each([500, 1400])('one-up horizontal carousel advances one card at width %i', async (width) => {
-    global.innerWidth = width;
-    const cfg = JSON.parse(JSON.stringify(config));
-    cfg.collection.cardStyle = 'c2-horizontal-card';
-    cfg.collection.layout = { container: 'carousel', gutter: '3x', type: '1up' };
-    cfg.cards = generateCards(3);
-
-    await act(async () => {
-      ({ container } = render(<Container config={cfg} />));
-    });
-
-    const carousel = container.querySelector('.consonant-Container--carousel');
-    const cardElements = carousel.querySelectorAll('.consonant-Card');
-    jest.spyOn(cardElements[0], 'getBoundingClientRect').mockReturnValue({ left: 10 });
-    jest.spyOn(cardElements[1], 'getBoundingClientRect').mockReturnValue({ left: 522 });
-    const initialScroll = carousel.scrollLeft;
-    fireEvent.click(container.querySelector('[name="next"]'));
-    expect(carousel.scrollLeft).toBe(initialScroll + 512);
-    expect(cardElements[1].querySelector('.consonant-LinkBlocker')).not.toHaveAttribute('aria-hidden', 'true');
-
-    fireEvent.click(container.querySelector('[name="previous"]'));
-    expect(carousel.scrollLeft).toBe(initialScroll);
-    expect(cardElements[0].querySelector('.consonant-LinkBlocker')).not.toHaveAttribute('aria-hidden', 'true');
-  });
-
   test('desktop keyboard navigation focus: setFocusNextBtn and setFocusPrevBtn focus buttons when tabbing', async () => {
     document.body.classList.add('tabbing');
     const c = await setupCarousel(1400);

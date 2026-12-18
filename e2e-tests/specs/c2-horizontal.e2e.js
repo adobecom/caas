@@ -1,0 +1,106 @@
+/* eslint-env mocha */
+const assert = require('assert');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const config = require('../../react/src/js/components/Consonant/Testing/Mocks/config.json');
+const fixture = require('../../react/src/js/components/Consonant/Testing/Mocks/cards.json')[0];
+
+describe('C2 horizontal card integration', () => {
+    let server;
+    let origin;
+
+    before(async () => {
+        server = http.createServer((req, res) => {
+            const url = new URL(req.url, 'http://localhost');
+            if (url.pathname === '/main.js' || url.pathname === '/app.css') {
+                res.setHeader('Content-Type', url.pathname.endsWith('.css') ? 'text/css' : 'text/javascript');
+                const file = url.pathname.endsWith('.css') ? 'app.css' : 'main.min.js';
+                res.end(fs.readFileSync(path.resolve(__dirname, '../../dist', file)));
+                return;
+            }
+            if (url.pathname === '/cards') {
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({
+                    cards: [{
+                        ...fixture,
+                        contentArea: { title: 'Horizontal card title', detailText: 'Category', description: '6 min read' },
+                    }],
+                }));
+                return;
+            }
+            const cfg = JSON.parse(JSON.stringify(config));
+            cfg.style = 'consonant-2';
+            cfg.collection.endpoint = '/cards';
+            cfg.collection.cardStyle = 'c2-horizontal-card';
+            cfg.collection.c2HorizontalCard = { variant: url.searchParams.get('variant') || 'related' };
+            cfg.collection.layout = { type: '1up', gutter: '1x', container: '1200MaxWidth' };
+            cfg.collection.setCardBorders = true;
+            cfg.filterPanel.enabled = false;
+            res.setHeader('Content-Type', 'text/html');
+            res.end(`<html><head><link rel="stylesheet" href="/app.css"></head><body>
+                <div id="cards"></div><script src="/main.js"></script>
+                <script>new window.ConsonantCardCollection(${JSON.stringify(cfg)}, document.getElementById('cards'));</script>
+                </body></html>`);
+        });
+        await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+        origin = `http://127.0.0.1:${server.address().port}`;
+    });
+
+    after(async () => {
+        server.closeAllConnections();
+        await new Promise((resolve) => server.close(resolve));
+    });
+
+    ['related', 'blog'].forEach((variant) => {
+        it(`renders ${variant} cards with the expected visual treatment in both directions`, async () => {
+            await browser.url(`${origin}/?variant=${variant}`);
+            await $(`.c2-horizontal--${variant}`).waitForDisplayed();
+            const result = await browser.execute(() => {
+                const card = document.querySelector('.c2-horizontal');
+                const title = card.querySelector('.consonant-Card-title');
+                const image = card.querySelector('.consonant-Card-header');
+                const styles = () => {
+                    const media = getComputedStyle(image);
+                    return {
+                        left: media.borderTopLeftRadius,
+                        right: media.borderTopRightRadius,
+                        width: media.width,
+                    };
+                };
+                const ltr = styles();
+                card.dir = 'rtl';
+                const rtl = styles();
+                card.classList.add('consonant-u-noBorders');
+                const rtlBorderless = styles();
+                return {
+                    title: title.textContent,
+                    titleColor: getComputedStyle(title).color,
+                    titleWeight: getComputedStyle(title).fontWeight,
+                    titleFamily: getComputedStyle(title).fontFamily,
+                    titleSpacing: getComputedStyle(title).letterSpacing,
+                    borderColor: getComputedStyle(card).borderTopColor,
+                    detail: card.querySelector('.consonant-Card-text')?.textContent,
+                    ltr,
+                    rtl,
+                    rtlBorderless,
+                };
+            });
+            assert.strictEqual(result.title, 'Horizontal card title');
+            assert.strictEqual(result.titleColor, 'rgb(0, 0, 0)');
+            assert.strictEqual(result.titleWeight, '900');
+            assert.match(result.titleFamily, /Adobe Clean Display/i);
+            assert.strictEqual(result.titleSpacing, '-0.2px');
+            assert.strictEqual(result.borderColor, 'rgb(218, 218, 218)');
+            assert.strictEqual(result.ltr.width, '180px');
+            assert.notStrictEqual(result.ltr.left, '0px');
+            assert.strictEqual(result.ltr.right, '0px');
+            assert.strictEqual(result.rtl.left, '0px');
+            assert.notStrictEqual(result.rtl.right, '0px');
+            assert.strictEqual(result.rtlBorderless.left, '0px');
+            assert.notStrictEqual(result.rtlBorderless.right, '0px');
+            if (variant === 'blog') assert.strictEqual(result.detail, '6 min read');
+            else assert.strictEqual(result.detail, null);
+        });
+    });
+});
