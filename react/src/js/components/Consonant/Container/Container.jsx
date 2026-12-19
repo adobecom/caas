@@ -328,6 +328,19 @@ const Container = (props) => {
      */
     const { width: windowWidth } = useWindowDimensions();
 
+    const c2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
+    const useC2Caas = authoredStyle === 'consonant-2' || (c2UrlParam !== null
+        ? c2UrlParam === 'c2'
+        : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on');
+    // Reuse the left panel's mobile UI without changing the authored filter location.
+    const mobileLabels = getConfig('filterPanel', 'i18n.leftPanel.mobile');
+    const shareMobileFilters = useC2Caas && filterPanelEnabled && isStandardContainer
+        && !isCategoriesContainer && ![THEME_TYPE.DARK, THEME_TYPE.DARKEST].includes(authoredMode)
+        && (filterPanelType === FILTER_PANEL.LEFT || (filterPanelType === FILTER_PANEL.TOP
+            && !!mobileLabels?.group?.totalResultsText && !!mobileLabels?.panel?.totalResultsText));
+    const [mobileLayout, setMobileLayout] = useState(windowWidth < DESKTOP_MIN_WIDTH);
+    const effectivePanelType = shareMobileFilters && mobileLayout ? FILTER_PANEL.LEFT : filterPanelType;
+
     /**
      * @typedef {Boolean} ShowMobileFiltersState — Can either be true or false
      * @description When true mobile filters will appear on the page
@@ -702,8 +715,8 @@ const Container = (props) => {
                         if (item.isCategory) {
                             // If this is the category being clicked
                             if (item.id === itemId) {
-                                // Context-aware behavior only for LEFT filter panel
-                                if (filterPanelType === 'left') {
+                                // The mobile panel uses the same category controls as the sidebar.
+                                if (effectivePanelType === FILTER_PANEL.LEFT) {
                                     // If expanded: clear everything and deselect
                                     if (item.opened) {
                                         return {
@@ -1458,6 +1471,19 @@ const Container = (props) => {
         }
     }, [showBookmarks]);
 
+    useEffect(() => {
+        if (!shareMobileFilters) return undefined;
+
+        const updateLayout = () => {
+            const mobile = window.innerWidth < DESKTOP_MIN_WIDTH;
+            setMobileLayout(mobile);
+            if (!mobile) setShowMobileFilters(false);
+        };
+        updateLayout();
+        window.addEventListener('resize', updateLayout);
+        return () => window.removeEventListener('resize', updateLayout);
+    }, [shareMobileFilters]);
+
     /**
      * Handles focus and escape on mobile filter toggle
      * @returns {Void}
@@ -1622,7 +1648,7 @@ const Container = (props) => {
      * Conditions to display the Left Filter Panel Component
      * @type {Boolean}
      */
-    const displayLeftFilterPanel = filterPanelEnabled && filterPanelType === FILTER_PANEL.LEFT;
+    const displayLeftFilterPanel = filterPanelEnabled && effectivePanelType === FILTER_PANEL.LEFT;
 
     /**
      * Whether at lease one card was returned by Card Filterer
@@ -1647,13 +1673,13 @@ const Container = (props) => {
      * Whether we are using the top filter panel or not
      * @type {Boolean}
      */
-    const isTopFilterPanel = filterPanelType === FILTER_PANEL.TOP;
+    const isTopFilterPanel = effectivePanelType === FILTER_PANEL.TOP;
 
     /**
      * Whether we are using the top filter panel or not
      * @type {Boolean}
      */
-    const isLeftFilterPanel = filterPanelType === FILTER_PANEL.LEFT;
+    const isLeftFilterPanel = effectivePanelType === FILTER_PANEL.LEFT;
 
     /**
      * Ui options that cause grid to rerender necessitate the aria attribute being set
@@ -1775,10 +1801,6 @@ const Container = (props) => {
     const filterStr = selectedFiltersItemsQty ? filterNames : 'No Filters';
     const searchQueryStr = searchQuery || 'None';
     const collectionAnalytics = `${collectionStr}Card Collection | Filters: ${filterStr}| Search Query: ${searchQueryStr}`;
-    const c2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
-    const useC2Caas = authoredStyle === 'consonant-2' || (c2UrlParam !== null
-        ? c2UrlParam === 'c2'
-        : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on');
     /**
      * Class name for the consonant wrapper:
      * whether consonant wrapper contains left filter;
@@ -1937,7 +1959,7 @@ const Container = (props) => {
                                 onMobileFiltersToggleClick={handleMobileFiltersToggle}
                                 searchComponent={(
                                     <Search
-                                        placeholderText={searchPlaceholderText}
+                                        placeholderText={filterPanelType === FILTER_PANEL.TOP ? topPanelSearchPlaceholder : searchPlaceholderText}
                                         name="searchFiltersInfo"
                                         value={searchQuery}
                                         autofocus={false}

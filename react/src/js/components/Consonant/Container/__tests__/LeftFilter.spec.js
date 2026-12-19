@@ -49,6 +49,21 @@ afterEach(() => {
 });
 
 describe('Consonant/Container/Left Filter', () => {
+    test.each(['top', 'left'])('C2 shares the mobile panel for %s filters', async (type) => {
+        window.innerWidth = 375;
+        const configToUse = {
+            ...config,
+            style: 'consonant-2',
+            filterPanel: { ...config.filterPanel, type, enabled: true },
+        };
+        await act(async () => { render(<Container config={configToUse} />); });
+        fireEvent.click(screen.getByTestId('consonant-FiltersInfo-btn'));
+        expect(screen.getByTestId('consonant-LeftFilters')).toHaveClass('is-opened');
+        window.innerWidth = 1200;
+        fireEvent(window, new Event('resize'));
+        expect(screen.queryByTestId('consonant-FiltersInfo-btn')).toBeNull();
+    });
+
     test.each([
         ['', null, DESKTOP_WIDTH, undefined, false],
         ['', 'on', DESKTOP_WIDTH, undefined, true],
