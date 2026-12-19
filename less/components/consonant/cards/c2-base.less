@@ -3,7 +3,14 @@
         .card-hover;
         .card-hover-header;
 
+        min-height: @c2-base-min-height;
         border-radius: @c2-card-radius;
+
+        .consonant-Card-title {
+            .line-clamp(@c2-card-title-lines);
+
+            font-weight: @c2-base-title-weight;
+        }
 
         .consonant-Card-header {
             position: relative;
