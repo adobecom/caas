@@ -1,5 +1,63 @@
 
 
+## [0.69.45](https://github.com/adobecom/caas/compare/0.69.44...0.69.45) (2026-12-21)
+
+
+### Dependencies
+
+* **deps-dev:** bump http-cache-semantics from 4.1.1 to 4.3.0 ([#743](https://github.com/adobecom/caas/issues/743)) ([fc6d404](https://github.com/adobecom/caas/commit/fc6d404f1f13c5a282e162810df60c7463de98bf))
+
+## [0.69.44](https://github.com/adobecom/caas/compare/0.69.43...0.69.44) (2026-12-09)
+
+## [0.69.43](https://github.com/adobecom/caas/compare/0.69.42...0.69.43) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/core from 7.29.16 to 7.29.17 ([#734](https://github.com/adobecom/caas/issues/734)) ([be9c69c](https://github.com/adobecom/caas/commit/be9c69c1fb6bad460272e32a5f06ecb864498e51))
+
+## [0.69.42](https://github.com/adobecom/caas/compare/0.69.41...0.69.42) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/preset-env from 7.29.14 to 7.29.17 ([#733](https://github.com/adobecom/caas/issues/733)) ([a4240c1](https://github.com/adobecom/caas/commit/a4240c192a8b82c7333a0e0d43b44ca91ee6ea82))
+
+## [0.69.41](https://github.com/adobecom/caas/compare/0.69.40...0.69.41) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/eslint-parser from 7.29.13 to 7.29.17 ([#732](https://github.com/adobecom/caas/issues/732)) ([51e31e3](https://github.com/adobecom/caas/commit/51e31e3af2d17e8fb618f9b67ced3ed97fbec233))
+
+## [0.69.40](https://github.com/adobecom/caas/compare/0.69.39...0.69.40) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/preset-react from 7.29.7 to 7.29.17 ([#731](https://github.com/adobecom/caas/issues/731)) ([41147d7](https://github.com/adobecom/caas/commit/41147d706fd59caf63acb5e402f4960153afd6d0))
+
+## [0.69.39](https://github.com/adobecom/caas/compare/0.69.38...0.69.39) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/plugin-transform-object-rest-spread ([#730](https://github.com/adobecom/caas/issues/730)) ([7cb64ae](https://github.com/adobecom/caas/commit/7cb64aee868b7abf2e89402dba3aaa7e9b202b67))
+
+## [0.69.38](https://github.com/adobecom/caas/compare/0.69.37...0.69.38) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @wdio/devtools-service from 11.2.0 to 11.3.0 ([#729](https://github.com/adobecom/caas/issues/729)) ([9944173](https://github.com/adobecom/caas/commit/99441738da22f481f32a8c8eb969b914e3b99a58))
+
+## [0.69.37](https://github.com/adobecom/caas/compare/0.69.36...0.69.37) (2026-12-07)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/plugin-transform-class-properties ([#728](https://github.com/adobecom/caas/issues/728)) ([242ab36](https://github.com/adobecom/caas/commit/242ab36fb6f4d22f05dff7a50c67e32da269f442))
+
 ## [0.69.36](https://github.com/adobecom/caas/compare/0.69.35...0.69.36) (2026-12-03)
 
 ## [0.69.35](https://github.com/adobecom/caas/compare/0.69.34...0.69.35) (2026-12-03)
