@@ -3,7 +3,7 @@
         .card-hover;
         .card-hover-header;
 
-        border-radius: @c2-card-radius;
+        // border-radius: @c2-card-radius;
 
         .consonant-Card-header {
             position: relative;
@@ -17,6 +17,10 @@
             /* stylelint-disable-next-line property-no-unknown */
             aspect-ratio: @c2-base-media-ratio;
             border-radius: @c2-card-radius;
+
+            .c2-CardBackground--stroke & {
+                border-radius: @c2-card-radius @c2-card-radius 0 0;
+            }
 
             .consonant-Card-banner {
                 position: absolute;

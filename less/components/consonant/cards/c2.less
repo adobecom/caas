@@ -1,0 +1,18 @@
+.consonant-CardsGrid {
+    .consonant-Card[class ^= "c2-"] {
+        border: none;
+        border-radius: @c2-card-radius;
+        background-color: transparent;
+
+        /* NEEDS UPDATE */
+        .c2-CardBackground--subtle & {
+            background-color: @consonant2BaseColor;
+        }
+
+        /* NEEDS UPDATE */
+        .c2-CardBackground--stroke & {
+            background-color: @c2-stroke-background;
+            border: @c2-stroke-border;
+        }
+    }
+}

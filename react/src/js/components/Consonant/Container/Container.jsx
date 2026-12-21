@@ -176,6 +176,7 @@ const Container = (props) => {
     const animationStyle = getConfig('pagination', 'animationStyle');
     const isModernCarousel = animationStyle?.toLowerCase().includes('modern');
     const isLightCarousel = animationStyle?.toLowerCase().includes('light');
+    const c2CardBackground = getConfig('collection', 'c2CardBackground') || 'default';
 
 
     /**
@@ -1801,6 +1802,8 @@ const Container = (props) => {
     const filterStr = selectedFiltersItemsQty ? filterNames : 'No Filters';
     const searchQueryStr = searchQuery || 'None';
     const collectionAnalytics = `${collectionStr}Card Collection | Filters: ${filterStr}| Search Query: ${searchQueryStr}`;
+    const c2CardBackgroundStyle = `c2-CardBackground--${c2CardBackground}`;
+
     /**
      * Class name for the consonant wrapper:
      * whether consonant wrapper contains left filter;
@@ -1810,6 +1813,7 @@ const Container = (props) => {
     const wrapperClass = classNames({
         'consonant-Wrapper': true,
         'consonant-Wrapper--c2': useC2Caas,
+        [c2CardBackgroundStyle]: useC2Caas && c2CardBackgroundStyle,
         'consonant-Wrapper--32MarginContainer': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_100_VW_32_MARGIN,
         'consonant-Wrapper--83PercentContainier': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_83_VW,
         'consonant-Wrapper--1200MaxWidth': authoredLayoutContainer === LAYOUT_CONTAINER.SIZE_1200_PX,
