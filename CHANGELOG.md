@@ -1,5 +1,12 @@
 
 
+## [0.69.45](https://github.com/adobecom/caas/compare/0.69.44...0.69.45) (2026-12-21)
+
+
+### Dependencies
+
+* **deps-dev:** bump http-cache-semantics from 4.1.1 to 4.3.0 ([#743](https://github.com/adobecom/caas/issues/743)) ([fc6d404](https://github.com/adobecom/caas/commit/fc6d404f1f13c5a282e162810df60c7463de98bf))
+
 ## [0.69.44](https://github.com/adobecom/caas/compare/0.69.43...0.69.44) (2026-12-09)
 
 ## [0.69.43](https://github.com/adobecom/caas/compare/0.69.42...0.69.43) (2026-12-07)
