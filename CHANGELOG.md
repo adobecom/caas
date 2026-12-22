@@ -1,5 +1,12 @@
 
 
+## [0.69.46](https://github.com/adobecom/caas/compare/0.69.45...0.69.46) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/eslint-parser from 7.29.17 to 7.29.20 ([#746](https://github.com/adobecom/caas/issues/746)) ([93290cc](https://github.com/adobecom/caas/commit/93290cc7d858a83826a951964ed6e81f1ad6da6c))
+
 ## [0.69.45](https://github.com/adobecom/caas/compare/0.69.44...0.69.45) (2026-12-21)
 
 
