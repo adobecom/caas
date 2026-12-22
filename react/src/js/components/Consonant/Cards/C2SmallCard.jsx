@@ -11,7 +11,7 @@ const C2SmallCard = () => {
     const {
         id, country, reference, lh, cardClassName,
         optimizedImage, altText, c2SmallCardOptions,
-        detailText,
+        cardIcon, logoSrc, detailText,
         highlightedTitle, title, headingAria, headingLevel,
         highlightedDescription, description,
         parseMarkDown,
