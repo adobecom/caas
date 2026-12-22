@@ -1,5 +1,54 @@
 
 
+## [0.69.52](https://github.com/adobecom/caas/compare/0.69.51...0.69.52) (2026-12-22)
+
+
+### Dependencies
+
+* **deps:** bump axios from 1.20.0 to 1.23.0 ([#751](https://github.com/adobecom/caas/issues/751)) ([9ffd446](https://github.com/adobecom/caas/commit/9ffd446e2d9d3256cc832f519545c198ff31179a))
+
+## [0.69.51](https://github.com/adobecom/caas/compare/0.69.50...0.69.51) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/core from 7.29.17 to 7.29.21 ([#745](https://github.com/adobecom/caas/issues/745)) ([dc47dfb](https://github.com/adobecom/caas/commit/dc47dfb62dde68e2d01500a7fd2b06c1c3069087))
+
+## [0.69.50](https://github.com/adobecom/caas/compare/0.69.49...0.69.50) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @wdio/devtools-service from 11.3.0 to 11.4.1 ([#750](https://github.com/adobecom/caas/issues/750)) ([f76cca4](https://github.com/adobecom/caas/commit/f76cca4da10f8e72cd3984d940cb9ef294a132b3))
+
+## [0.69.49](https://github.com/adobecom/caas/compare/0.69.48...0.69.49) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump postcss from 8.5.34 to 8.5.35 ([#749](https://github.com/adobecom/caas/issues/749)) ([db436dd](https://github.com/adobecom/caas/commit/db436dd19572d374da0e5f5c295c5455e4efabb5))
+
+## [0.69.48](https://github.com/adobecom/caas/compare/0.69.47...0.69.48) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/preset-env from 7.29.17 to 7.29.20 ([#748](https://github.com/adobecom/caas/issues/748)) ([26d69ef](https://github.com/adobecom/caas/commit/26d69ef5eb787cbfdf7bf42b750089a071ba25e1))
+
+## [0.69.47](https://github.com/adobecom/caas/compare/0.69.46...0.69.47) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @lhci/cli from 0.16.1 to 0.18.0 ([#747](https://github.com/adobecom/caas/issues/747)) ([7ed75db](https://github.com/adobecom/caas/commit/7ed75dbb9aa000b8f79f2b7be7174de09fd06135))
+
+## [0.69.46](https://github.com/adobecom/caas/compare/0.69.45...0.69.46) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/eslint-parser from 7.29.17 to 7.29.20 ([#746](https://github.com/adobecom/caas/issues/746)) ([93290cc](https://github.com/adobecom/caas/commit/93290cc7d858a83826a951964ed6e81f1ad6da6c))
+
 ## [0.69.45](https://github.com/adobecom/caas/compare/0.69.44...0.69.45) (2026-12-21)
 
 
