@@ -11,11 +11,6 @@ const C2SmallCard = () => {
     const {
         id, country, reference, lh, cardClassName,
         optimizedImage, altText, c2SmallCardOptions,
-        hasBanner, disableBanners, cardIcon,
-        bannerBackgroundColor, bannerFontColor, bannerIcon, bannerDescription,
-        badgeText, fromDexter, showCardBadges,
-        videoURL, videoURLToUse, gateVideo, useCenterVideoPlay,
-        logoSrc, logoAlt, logoBg, logoBorderBg,
         detailText,
         highlightedTitle, title, headingAria, headingLevel,
         highlightedDescription, description,
