@@ -79,12 +79,17 @@ describe('Container Component - Intersection Observer', () => {
         });
 
         test.each([
-            ['on', true],
-            ['off', false],
-            ['', false],
-            ['ON', false],
-            [null, false],
-        ])('applies the C2 class on the first render only when content is on (%s)', async (content, enabled) => {
+            ['on', undefined, '', false],
+            ['off', undefined, '', false],
+            ['', undefined, '', false],
+            ['ON', undefined, '', false],
+            [null, undefined, '', false],
+            [null, 'consonant-2', '', true],
+            ['off', undefined, '?v=c2', true],
+            ['on', undefined, '?v=c1', false],
+            ['off', 'consonant-2', '?v=c1', true],
+        ])('applies the C2 class on the first render based on style and URL, not metadata (meta %s, style %s, query %s)', async (content, style, query, enabled) => {
+            window.history.replaceState(null, '', `/${query}`);
             if (content !== null) {
                 const meta = document.createElement('meta');
                 meta.setAttribute('name', 'c2caas');
@@ -93,7 +98,7 @@ describe('Container Component - Intersection Observer', () => {
             }
 
             await act(async () => {
-                const { container } = render(<Container config={config} />);
+                const { container } = render(<Container config={{ ...config, style }} />);
                 const wrapper = container.querySelector('[data-caas-collection]');
                 expect(wrapper).toHaveClass('consonant-Wrapper');
                 expect(wrapper.classList.contains('consonant-Wrapper--c2')).toBe(enabled);
