@@ -1,5 +1,12 @@
 
 
+## [0.69.49](https://github.com/adobecom/caas/compare/0.69.48...0.69.49) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump postcss from 8.5.34 to 8.5.35 ([#749](https://github.com/adobecom/caas/issues/749)) ([db436dd](https://github.com/adobecom/caas/commit/db436dd19572d374da0e5f5c295c5455e4efabb5))
+
 ## [0.69.48](https://github.com/adobecom/caas/compare/0.69.47...0.69.48) (2026-12-22)
 
 
