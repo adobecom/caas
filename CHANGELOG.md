@@ -1,5 +1,12 @@
 
 
+## [0.69.48](https://github.com/adobecom/caas/compare/0.69.47...0.69.48) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @babel/preset-env from 7.29.17 to 7.29.20 ([#748](https://github.com/adobecom/caas/issues/748)) ([26d69ef](https://github.com/adobecom/caas/commit/26d69ef5eb787cbfdf7bf42b750089a071ba25e1))
+
 ## [0.69.47](https://github.com/adobecom/caas/compare/0.69.46...0.69.47) (2026-12-22)
 
 
