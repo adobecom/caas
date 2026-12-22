@@ -69,27 +69,9 @@ const C2SmallCard = () => {
                 image={optimizedImage}
                 altText={altText}
                 isIcon={false}
-                showBanner={hasBanner && !disableBanners}
-                bannerBackgroundColor={bannerBackgroundColor}
-                bannerFontColor={bannerFontColor}
-                bannerIcon={bannerIcon}
-                bannerDescription={bannerDescription}
-                showBadge={!!(fromDexter || showCardBadges)}
-                badgeText={badgeText}
-                showVideoButton
-                videoURL={videoURL}
-                videoURLToUse={videoURLToUse}
-                gateVideo={gateVideo}
                 title={title}
                 onFocus={onFocus}
-                tabIndex={tabIndex}
-                videoButtonClassName={`consonant-Card-videoIco ${useCenterVideoPlay ? 'center' : ''}`}
-                showLogo={!!logoSrc}
-                logoSrc={logoSrc}
-                logoAlt={logoAlt || ''}
-                logoBg={logoBg}
-                logoBorderBg={logoBorderBg}
-                showIconLogo={false} />}
+                tabIndex={tabIndex} />}
 
             <div className="consonant-Card-content">
                 <CardContent

@@ -330,9 +330,8 @@ const Container = (props) => {
     const { width: windowWidth } = useWindowDimensions();
 
     const c2UrlParam = new URLSearchParams(globalThis.location.search).get('v');
-    const useC2Caas = authoredStyle === 'consonant-2' || (c2UrlParam !== null
-        ? c2UrlParam === 'c2'
-        : document.querySelector('meta[name="c2caas"]')?.getAttribute('content') === 'on');
+    const useC2Caas = authoredStyle === 'consonant-2' || c2UrlParam === 'c2';
+
     // Reuse the left panel's mobile UI without changing the authored filter location.
     const mobileLabels = getConfig('filterPanel', 'i18n.leftPanel.mobile');
     const shareMobileFilters = useC2Caas && filterPanelEnabled && isStandardContainer
