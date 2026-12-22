@@ -1,5 +1,12 @@
 
 
+## [0.69.52](https://github.com/adobecom/caas/compare/0.69.51...0.69.52) (2026-12-22)
+
+
+### Dependencies
+
+* **deps:** bump axios from 1.20.0 to 1.23.0 ([#751](https://github.com/adobecom/caas/issues/751)) ([9ffd446](https://github.com/adobecom/caas/commit/9ffd446e2d9d3256cc832f519545c198ff31179a))
+
 ## [0.69.51](https://github.com/adobecom/caas/compare/0.69.50...0.69.51) (2026-12-22)
 
 
