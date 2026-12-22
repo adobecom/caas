@@ -1,5 +1,12 @@
 
 
+## [0.69.47](https://github.com/adobecom/caas/compare/0.69.46...0.69.47) (2026-12-22)
+
+
+### Dependencies
+
+* **deps-dev:** bump @lhci/cli from 0.16.1 to 0.18.0 ([#747](https://github.com/adobecom/caas/issues/747)) ([7ed75db](https://github.com/adobecom/caas/commit/7ed75dbb9aa000b8f79f2b7be7174de09fd06135))
+
 ## [0.69.46](https://github.com/adobecom/caas/compare/0.69.45...0.69.46) (2026-12-22)
 
 
