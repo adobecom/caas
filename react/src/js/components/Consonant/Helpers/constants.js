@@ -267,6 +267,7 @@ export const CARD_STYLES = {
  * @type {Object}
  */
 export const GRID_TYPE = {
+    ONE_UP: '1up',
     TWO_UP: '2up',
     THREE_UP: '3up',
     FOUR_UP: '4up',
