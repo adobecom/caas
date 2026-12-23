@@ -70,6 +70,20 @@ Mobile filter controls are unchanged.
 C2 card grids use a 12px gap at every viewport width, regardless of the authored
 gutter class. Without the opt-in, the authored gutter spacing is preserved.
 
+#### C2 integration tests
+
+After `npm run build`, run the focused browser tests:
+
+```sh
+npm run test:e2e-prod -- --spec ./e2e-tests/specs/c2-cards.e2e.js
+```
+
+These tests serve the local bundle and card fixtures on an ephemeral port; no
+deployed test page or separate server is needed. They cover both C2 card styles,
+footer navigation, and small-card visibility options. Feature PRs adding new
+components must include a changed `.e2e.js` integration test as well as a
+`.spec.js` unit test.
+
 ## Contributing
 
 Pull requests are welcome!  If you want to contribute, ask for access to the repository in the #javelin-friends slack channel.  Please do all work from a branch and not a fork so that our e2e repository tests and other pr checks will work as intended.  Additionally we ask that you follow the husky prompts in their entirety (choosing what kind of change you're doing, specifying your ticket number, adding a short description for the change).
