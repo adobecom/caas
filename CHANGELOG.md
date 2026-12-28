@@ -1,5 +1,12 @@
 
 
+## [0.69.53](https://github.com/adobecom/caas/compare/0.69.52...0.69.53) (2026-12-28)
+
+
+### Dependencies
+
+* **deps-dev:** bump @ungap/structured-clone from 1.4.0 to 1.4.1 ([#752](https://github.com/adobecom/caas/issues/752)) ([3e87332](https://github.com/adobecom/caas/commit/3e87332a12946ed630d9013dc49ba41d7a685dc3))
+
 ## [0.69.52](https://github.com/adobecom/caas/compare/0.69.51...0.69.52) (2026-12-22)
 
 
