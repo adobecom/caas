@@ -76,6 +76,29 @@ describe('Consonant/Filters/Top/Group', () => {
         expect(filterNameElement).toHaveAttribute('daa-ll', `${name} Open`);
     });
 
+    describe('aria-expanded', () => {
+        test.each([
+            ['Series', { id: 'caas:events/series', name: 'Series' }],
+            ['Events', { id: 'caas:events/session-format', name: 'Events' }],
+        ])('Should reflect the open state on the %s toggle', (label, props) => {
+            renderTopFilterGroup(props);
+
+            const button = screen.getByTestId('consonant-TopFilter-link');
+            const container = screen.getByTestId('consonant-TopFilter');
+
+            expect(button).toHaveAttribute('aria-expanded', 'false');
+            expect(container).not.toHaveClass('is-opened');
+
+            fireEvent.click(button);
+            expect(button).toHaveAttribute('aria-expanded', 'true');
+            expect(container).toHaveClass('is-opened');
+
+            fireEvent.click(button);
+            expect(button).toHaveAttribute('aria-expanded', 'false');
+            expect(container).not.toHaveClass('is-opened');
+        });
+    });
+
     // Accessibility test with jest-axe
     describe('Accessibility', () => {
         testAccessibility(renderTopFilterGroup, {}, 'Top Filter Group');
